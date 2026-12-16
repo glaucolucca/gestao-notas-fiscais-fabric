@@ -1,0 +1,184 @@
+table Fato_NotasFiscais
+	lineageTag: dbe9d761-21ad-4a11-95f5-bc9e314f7d60
+
+	column ID_Nota
+		dataType: string
+		lineageTag: e735e5d1-2642-4d6a-912e-1c9ec1ea5b4b
+		summarizeBy: none
+		sourceColumn: ID_Nota
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Nota
+		dataType: string
+		lineageTag: f38421ae-5f45-4c31-aaa3-22835e3a214b
+		summarizeBy: none
+		sourceColumn: Num_Nota
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Total
+		dataType: double
+		lineageTag: 220659a8-6efe-41fe-9110-04364aa8689e
+		summarizeBy: sum
+		sourceColumn: Valor_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Pago
+		dataType: double
+		lineageTag: 32b42def-9ad1-430a-b19c-619f5321afa1
+		summarizeBy: sum
+		sourceColumn: Valor_Pago
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Observacao
+		dataType: string
+		lineageTag: 8c23f0bb-72ab-460a-b415-0fd8b966aa11
+		summarizeBy: none
+		sourceColumn: Observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Data_Emissao
+		dataType: int64
+		formatString: 0
+		lineageTag: db26bbad-6e29-4c02-bd37-5b4ce0d917f1
+		summarizeBy: none
+		sourceColumn: SK_Data_Emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Data_Vencimento
+		dataType: int64
+		formatString: 0
+		lineageTag: 1337cae6-e156-4e96-935d-d0a8ab570af7
+		summarizeBy: none
+		sourceColumn: SK_Data_Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Data_Pagamento
+		dataType: int64
+		formatString: 0
+		lineageTag: d24dcd37-7791-4a22-b95d-e5257c77a876
+		summarizeBy: none
+		sourceColumn: SK_Data_Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Recorrencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b80c988-5b84-4f25-bab6-661f6720d0d4
+		summarizeBy: none
+		sourceColumn: SK_Recorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Forma_Pagamento
+		dataType: int64
+		formatString: 0
+		lineageTag: 13ac6226-7b20-42b2-99fd-f9648cd6fb38
+		summarizeBy: none
+		sourceColumn: SK_Forma_Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6500148e-3c10-41d3-93ff-5629394337fd
+		summarizeBy: none
+		sourceColumn: Data_Criacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Ultima_Atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd9a6186-b058-46d3-bc25-cf3938887121
+		summarizeBy: none
+		sourceColumn: Data_Ultima_Atualizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Usuario
+		dataType: int64
+		formatString: 0
+		lineageTag: 4339506c-ef33-4388-bb5c-b69cb22d0415
+		summarizeBy: none
+		sourceColumn: SK_Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cancelada
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: db16a717-919d-40b5-af96-b236f9ea60b4
+		summarizeBy: none
+		sourceColumn: Cancelada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivo_Cancelamento
+		dataType: string
+		lineageTag: 222ed27b-ed95-4993-9579-f24bf9b9d160
+		summarizeBy: none
+		sourceColumn: Motivo_Cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Nota_Origem
+		dataType: string
+		lineageTag: 433758aa-efe3-4517-bac5-6d76e4b331ce
+		summarizeBy: none
+		sourceColumn: ID_Nota_Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Fornecedor
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e37ee3e-4a9e-45c2-bb87-ceadb4acf260
+		summarizeBy: none
+		sourceColumn: SK_Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fim_Recorrencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a13f84ec-94b1-4a89-9665-fc6c5656c9d5
+		summarizeBy: none
+		sourceColumn: Fim_Recorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Reinicio_Recorrencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3b8f2d61-7c4e-4a0b-9f15-2e6d8a9c0b47
+		summarizeBy: none
+		sourceColumn: Reinicio_Recorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fato_NotasFiscais = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Fato_NotasFiscais = Source{[Schema="dbo",Item="Fato_NotasFiscais"]}[Data]
+				in
+				    dbo_Fato_NotasFiscais
+

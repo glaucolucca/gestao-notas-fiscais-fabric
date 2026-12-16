@@ -1,0 +1,50 @@
+/// Agrupa a nota recorrente com as suas cópias; as não recorrentes ficam em "Notas avulsas"
+table Serie_Nota
+	lineageTag: 5b709f55-5b3c-45f7-a356-9588be16475d
+
+	column ID_Nota
+		dataType: string
+		isHidden
+		lineageTag: 708ace30-921c-402f-a0e8-1a7a33146163
+		summarizeBy: none
+		sourceColumn: ID_Nota
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serie
+		dataType: string
+		lineageTag: 7b1b24a2-0396-4352-907a-6f8578747b36
+		summarizeBy: none
+		sourceColumn: Serie
+		sortByColumn: Ordem_Serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem_Serie
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 918c8de8-d4d8-4509-b8a3-fa1462459846
+		summarizeBy: none
+		sourceColumn: Ordem_Serie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Número da nota, ou "Sem número · vence dd/mm/aaaa" para as cópias da recorrência que ainda não têm a nota real
+	column Rotulo_Nota
+		dataType: string
+		lineageTag: d4d06d63-d6aa-4780-b09b-7aba9c296ad9
+		summarizeBy: none
+		sourceColumn: Rotulo_Nota
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Serie_Nota = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    Serie = Value.NativeQuery(Source, "SELECT f.[ID_Nota], COALESCE(f.[Num_Nota], CONCAT('Sem número · vence ', FORMAT(cv.[Data], 'dd/MM/yyyy'))) AS [Rotulo_Nota], CASE WHEN rr.[ID_Recorrencia] IS NULL THEN 'Notas avulsas' ELSE CONCAT('Recorrente · ', o.[Num_Nota], ' · ', rr.[Descricao_Recorrencia]) END AS [Serie], CASE WHEN rr.[ID_Recorrencia] IS NULL THEN 2 ELSE 1 END AS [Ordem_Serie] FROM [dbo].[Fato_NotasFiscais] AS f INNER JOIN [dbo].[Fato_NotasFiscais] AS o ON o.[ID_Nota] = COALESCE(f.[ID_Nota_Origem], f.[ID_Nota]) LEFT JOIN [dbo].[Dim_Recorrencia] AS rr ON rr.[ID_Recorrencia] = o.[SK_Recorrencia] AND rr.[Unidade] IS NOT NULL LEFT JOIN [dbo].[Dim_Calendario] AS cv ON cv.[ID_Calendario] = f.[SK_Data_Vencimento]", null, [EnableFolding = true])
+				in
+				    Serie
+

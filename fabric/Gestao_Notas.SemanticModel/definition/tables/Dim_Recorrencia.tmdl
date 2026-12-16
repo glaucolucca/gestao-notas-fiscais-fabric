@@ -1,0 +1,59 @@
+table Dim_Recorrencia
+	lineageTag: 505c5a97-dd4a-45bc-ba5c-47d6536f1288
+
+	column ID_Recorrencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 013bfc07-d858-4f5a-abee-a8c3dd7242ef
+		summarizeBy: none
+		sourceColumn: ID_Recorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao_Recorrencia
+		dataType: string
+		lineageTag: e2b3850f-c7e4-4ed7-8384-e5c005a5795d
+		summarizeBy: none
+		sourceColumn: Descricao_Recorrencia
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: deaa3c9d-279c-4c41-b460-c41e21488a33
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: ed0f2729-693f-48e0-9cbc-fadc5e2e4e8f
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ordem de exibição: "Única" primeiro, depois as recorrências pela ordem do ID
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6d2f1a7c-3b8e-4c5d-9e0f-1a2b3c4d5e6f
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Recorrencia = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Recorrencia = Source{[Schema="dbo",Item="Dim_Recorrencia"]}[Data],
+				    Ordenada = Table.AddColumn(dbo_Dim_Recorrencia, "Ordem", each if [Unidade] = null then 0 else [ID_Recorrencia], Int64.Type)
+				in
+				    Ordenada
+

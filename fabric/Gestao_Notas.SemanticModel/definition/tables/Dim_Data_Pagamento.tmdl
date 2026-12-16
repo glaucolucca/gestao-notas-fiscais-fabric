@@ -1,0 +1,101 @@
+table Dim_Data_Pagamento
+	lineageTag: 609bb410-32bb-4551-96a6-2b4404943837
+
+	column ID_Calendario
+		dataType: int64
+		formatString: 0
+		lineageTag: cc0b4d2f-d0ce-4d10-b403-1eee71276fdd
+		summarizeBy: none
+		sourceColumn: ID_Calendario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fb2a1dc3-a226-4f86-bec8-56614531b934
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: a117ac01-52f6-411a-9eba-db139319594c
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 68dcb419-a0b0-4a35-aed7-8a08cdda0099
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes
+		dataType: string
+		lineageTag: f630da75-ceb5-499d-8865-90ee7253e651
+		summarizeBy: none
+		sourceColumn: Nome_Mes
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes_Maiusculo
+		dataType: string
+		lineageTag: f27c2a5a-1ce2-43a0-b7e0-6a756d18e20c
+		summarizeBy: none
+		sourceColumn: Nome_Mes_Maiusculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Abreviado
+		dataType: string
+		lineageTag: cd35a6c5-f34e-477b-961a-17c51f907996
+		summarizeBy: none
+		sourceColumn: Mes_Abreviado
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: ee251ae7-9bcd-4349-80fe-9dc6307206b7
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana
+		dataType: string
+		lineageTag: f8040781-1ab1-4396-84fb-1a2b638b9599
+		summarizeBy: none
+		sourceColumn: Dia_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia = DAY(Dim_Data_Pagamento[Data])
+		dataType: int64
+		formatString: 0
+		lineageTag: 9415aab7-fdc0-4d3f-a7e7-3121c89bc6d6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Data_Pagamento = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Data_Pagamento = Source{[Schema="dbo",Item="Dim_Data_Pagamento"]}[Data]
+				in
+				    dbo_Dim_Data_Pagamento
+

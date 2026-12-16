@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Categoria_Servico","Dim_Data_Emissao","Dim_Data_Pagamento","Dim_Data_Vencimento","Dim_Forma_Pagamento","Dim_Fornecedores","Dim_Recorrencia","Dim_Usuarios","Fato_NotasFiscais","Serie_Nota"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Categoria_Servico
+ref table Dim_Data_Emissao
+ref table Dim_Data_Pagamento
+ref table Dim_Data_Vencimento
+ref table Dim_Forma_Pagamento
+ref table Dim_Fornecedores
+ref table Dim_Recorrencia
+ref table Dim_Usuarios
+ref table Fato_NotasFiscais
+ref table Medidas
+ref table Faixa_Vencimento
+ref table Situacao_Nota
+ref table Atalho_Data
+ref table Serie_Nota
+
+ref role Usuarios
+
+ref cultureInfo en-US
+

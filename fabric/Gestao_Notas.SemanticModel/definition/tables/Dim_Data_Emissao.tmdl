@@ -1,0 +1,117 @@
+table Dim_Data_Emissao
+	lineageTag: 3c9ee3c2-b5d2-4baa-9550-765903fd7f97
+
+	column ID_Calendario
+		dataType: int64
+		formatString: 0
+		lineageTag: 645d93f0-ed2a-4e4d-9158-ac82485c1f02
+		summarizeBy: none
+		sourceColumn: ID_Calendario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3b693bf0-d3bd-4e98-b7a9-4310909bc20b
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: c28d6aa0-71cf-4fcd-b04b-a3cd1f570c28
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: c83d88ee-bd34-45ab-9839-5fb105d2aecb
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes
+		dataType: string
+		lineageTag: 70a7960f-ac48-4953-8856-60c386171055
+		summarizeBy: none
+		sourceColumn: Nome_Mes
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes_Maiusculo
+		dataType: string
+		lineageTag: 4fa168dd-5e85-46dc-9d4e-363df5864092
+		summarizeBy: none
+		sourceColumn: Nome_Mes_Maiusculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Abreviado
+		dataType: string
+		lineageTag: 65948fda-748b-417c-855c-474607ae687e
+		summarizeBy: none
+		sourceColumn: Mes_Abreviado
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 74b70531-6365-4abd-948e-4d939daf51fd
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana
+		dataType: string
+		lineageTag: 180e4eea-eaa7-4b52-8a80-a2c57907c704
+		summarizeBy: none
+		sourceColumn: Dia_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano_Mes = Dim_Data_Emissao[Ano] * 100 + Dim_Data_Emissao[Mes]
+		dataType: int64
+		formatString: 0
+		lineageTag: 812cfdb7-ebe6-4f8c-a8ba-52e8c5933f63
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Ano = Dim_Data_Emissao[Mes_Abreviado] & "/" & Dim_Data_Emissao[Ano]
+		dataType: string
+		lineageTag: 24edff51-c61e-49fb-8786-2489580471af
+		summarizeBy: none
+		sortByColumn: Ano_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia = DAY(Dim_Data_Emissao[Data])
+		dataType: int64
+		formatString: 0
+		lineageTag: fa159f8d-2b3e-4771-bb76-0fdba917520c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Data_Emissao = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Data_Emissao = Source{[Schema="dbo",Item="Dim_Data_Emissao"]}[Data]
+				in
+				    dbo_Dim_Data_Emissao
+

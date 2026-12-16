@@ -1,0 +1,36 @@
+/// Situações de uma nota, usadas no filtro da página Consultar Notas
+table Situacao_Nota
+	lineageTag: 0f7febe2-169e-4762-ab05-5bcd51d26801
+
+	column Situacao
+		dataType: string
+		lineageTag: 9883a5f1-3b4b-4a4b-8548-074f5a3aea6e
+		summarizeBy: none
+		sourceColumn: [Situacao]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: d109ce85-7409-4389-bdf3-07350b006d81
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Situacao_Nota = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Situacao", STRING, "Ordem", INTEGER,
+				    {
+				        { "Vencida", 1 },
+				        { "Vence em breve", 2 },
+				        { "Em aberto", 3 },
+				        { "Paga", 4 },
+				        { "Cancelada", 5 }
+				    }
+				)
+

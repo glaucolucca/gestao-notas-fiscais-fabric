@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Envio_Email_Notas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "690edc12-f4d3-bcf1-4360-822bd9657870"
+  }
+}

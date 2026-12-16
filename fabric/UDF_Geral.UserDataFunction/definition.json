@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/userDataFunction/definition/1.1.0/schema.json",
+  "runtime": "PYTHON",
+  "connectedDataSources": [
+    {
+      "alias": "NotasFiscais",
+      "artifactId": "2917d7e4-02d6-a8cc-47bb-63314da65a26",
+      "artifactType": "SqlDbNative",
+      "workspaceId": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "functions": [
+    {
+      "name": "alternar_recorrencia",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "alternar_status_fornecedor",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "cancelar_nota",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "editar_fornecedor",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "editar_nota",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "registrar_pagamento_nota",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "write_fornecedor",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "write_nota_paga",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "write_nota_pendente",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    }
+  ],
+  "libraries": {
+    "public": [
+      {
+        "name": "fabric-user-data-functions",
+        "type": "PYPI",
+        "version": "1.0"
+      }
+    ],
+    "private": []
+  }
+}

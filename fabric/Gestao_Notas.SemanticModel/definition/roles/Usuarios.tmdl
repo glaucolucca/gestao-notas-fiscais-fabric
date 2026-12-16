@@ -1,0 +1,8 @@
+/// Cada usuário vê só as notas em que é o responsável; quem tem Admin = 1 vê todas.
+role Usuarios
+	modelPermission: read
+
+	tablePermission Fato_NotasFiscais = LOOKUPVALUE(Dim_Usuarios[Admin], Dim_Usuarios[Email_Usuario], USERPRINCIPALNAME()) = TRUE() || Fato_NotasFiscais[SK_Usuario] = LOOKUPVALUE(Dim_Usuarios[ID_Usuario], Dim_Usuarios[Email_Usuario], USERPRINCIPALNAME())
+
+	annotation PBI_Id = 22f1779334c34c6296364e87108de3fc
+

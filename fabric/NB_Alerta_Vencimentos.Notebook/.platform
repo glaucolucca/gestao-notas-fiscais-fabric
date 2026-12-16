@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Alerta_Vencimentos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6d04832b-9c7c-acad-46f6-984a52d09b2f"
+  }
+}

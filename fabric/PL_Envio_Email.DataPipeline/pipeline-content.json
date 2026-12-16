@@ -1,0 +1,188 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "690edc12-f4d3-bcf1-4360-822bd9657870",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "EMAIL_ADMIN": {
+              "value": "",
+              "type": "string"
+            },
+            "MODO_ADMIN": {
+              "value": "copia",
+              "type": "string"
+            },
+            "DATA_REFERENCIA": {
+              "value": "",
+              "type": "string"
+            },
+            "EMAIL_TESTE": {
+              "value": "seu.email@empresa.com",
+              "type": "string"
+            },
+            "DRY_RUN": {
+              "value": false,
+              "type": "bool"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook Resumo",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "6d04832b-9c7c-acad-46f6-984a52d09b2f",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "EMAIL_ADMIN": {
+              "value": "",
+              "type": "string"
+            },
+            "MODO_ADMIN": {
+              "value": "copia",
+              "type": "string"
+            },
+            "DIAS_ALERTA": {
+              "value": "3",
+              "type": "int"
+            },
+            "DATA_REFERENCIA": {
+              "value": "",
+              "type": "string"
+            },
+            "EMAIL_TESTE": {
+              "value": "seu.email@empresa.com",
+              "type": "string"
+            },
+            "DRY_RUN": {
+              "value": false,
+              "type": "bool"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook Alerta",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@json(activity('Notebook Resumo').output.result.exitValue)",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Office365Email",
+              "typeProperties": {
+                "body": "@item().corpo",
+                "to": {
+                  "value": "@item().para",
+                  "type": "Expression"
+                },
+                "subject": {
+                  "value": "@item().assunto",
+                  "type": "Expression"
+                },
+                "cc": {
+                  "value": "@if(empty(item().cc), item().para, item().cc)",
+                  "type": "Expression"
+                }
+              },
+              "externalReferences": {
+                "connection": "00000000-0000-0000-0000-000000000000"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Office365Email1",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach1",
+        "dependsOn": [
+          {
+            "activity": "Notebook Resumo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@json(activity('Notebook Alerta').output.result.exitValue)",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Office365Email",
+              "typeProperties": {
+                "body": "@item().corpo",
+                "to": {
+                  "value": "@item().para",
+                  "type": "Expression"
+                },
+                "subject": {
+                  "value": "@item().assunto",
+                  "type": "Expression"
+                },
+                "cc": {
+                  "value": "@if(empty(item().cc), item().para, item().cc)",
+                  "type": "Expression"
+                }
+              },
+              "externalReferences": {
+                "connection": "00000000-0000-0000-0000-000000000000"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Office365Email1_copy1",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach1_copy1",
+        "dependsOn": [
+          {
+            "activity": "Notebook Alerta",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

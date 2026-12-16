@@ -1,0 +1,29 @@
+table Dim_Forma_Pagamento
+	lineageTag: 873e4214-da66-43df-80bd-cacabeaebaa0
+
+	column ID_Forma_Pagamento
+		dataType: int64
+		formatString: 0
+		lineageTag: 18b22d1f-4a90-4161-a34e-38e34f41f92e
+		summarizeBy: none
+		sourceColumn: ID_Forma_Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao_Forma_Pagamento
+		dataType: string
+		lineageTag: e2b3bb65-3e3f-4bd5-b4a6-d28a4cb4635f
+		summarizeBy: none
+		sourceColumn: Descricao_Forma_Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Forma_Pagamento = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Forma_Pagamento = Source{[Schema="dbo",Item="Dim_Forma_Pagamento"]}[Data]
+				in
+				    dbo_Dim_Forma_Pagamento
+

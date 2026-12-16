@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "displayName": "Nota - Pendente",
+  "name": "b6b8705e0395a39f9f3b",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "81b38345c04cd09d3518",
+      "2e9ae4c2e3343079180d",
+      "efff361438950302f1c3",
+      "7bc0a8d28d900f999047",
+      "fae48439d04670fb86d2",
+      "be7c1baffd1c3ac8babc",
+      "a1018f81245e2556b80a",
+      "dt81b38345mes000000",
+      "dt81b38345ano000000",
+      "dt81b38345hoje00000",
+      "dt81b38345rot000000"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "de9b17ad0bb0b31c16d9",
+    "sections": {
+      "de9b17ad0bb0b31c16d9": {
+        "visualContainers": {
+          "81b38345c04cd09d3518": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2e9ae4c2e3343079180d": {
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "efff361438950302f1c3": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "7bc0a8d28d900f999047": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "fae48439d04670fb86d2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "be7c1baffd1c3ac8babc": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "a1018f81245e2556b80a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "dt81b38345rot000000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

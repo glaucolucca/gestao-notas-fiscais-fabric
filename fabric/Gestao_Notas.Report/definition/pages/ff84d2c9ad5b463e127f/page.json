@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ff84d2c9ad5b463e127f",
+  "displayName": "Gerenciar Fornecedores",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "pageRefresh": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'08-gerenciar-fornecedores 1.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "08-gerenciar-fornecedores_1940600933171976.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "ad113412e8c7633b4122",
+      "target": "e1dae6a1a311998ee2cc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "ad113412e8c7633b4122",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2datavatar00",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2datnome0000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2datsub00000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat0000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat0100000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat1000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat1100000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat2000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat3000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat3100000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat4000000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2dat4100000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2datstatus00",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e1dae6a1a311998ee2cc",
+      "target": "pnlff84d2datvernotas",
+      "type": "NoFilter"
+    }
+  ]
+}

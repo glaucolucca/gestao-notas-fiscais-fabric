@@ -1,0 +1,55 @@
+/// Faixas de dias até o vencimento (negativo = vencida), usadas no gráfico de aging
+table Faixa_Vencimento
+	lineageTag: 1a172e53-ab11-4868-b155-3fb2d335909d
+
+	column Faixa
+		dataType: string
+		lineageTag: 6c957740-b2ad-42e4-b8fe-2a16e0e94f5c
+		summarizeBy: none
+		sourceColumn: [Faixa]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: ebcd36bf-f7f1-48bd-a1bd-981f9a4e59f5
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias_Min
+		dataType: int64
+		formatString: 0
+		lineageTag: 105f931a-f86b-4783-a528-e2b8e7344db5
+		summarizeBy: none
+		sourceColumn: [Dias_Min]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias_Max
+		dataType: int64
+		formatString: 0
+		lineageTag: a94d1cf1-8619-435c-ae0e-7df74df0314b
+		summarizeBy: none
+		sourceColumn: [Dias_Max]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Faixa_Vencimento = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Faixa", STRING, "Ordem", INTEGER, "Dias_Min", INTEGER, "Dias_Max", INTEGER,
+				    {
+				        { "Vencida há +60 dias", 1, -99999, -61 },
+				        { "Vencida 31-60 dias", 2, -60, -31 },
+				        { "Vencida 1-30 dias", 3, -30, -1 },
+				        { "Vence em 0-30 dias", 4, 0, 30 },
+				        { "Vence em 31-60 dias", 5, 31, 60 },
+				        { "Vence em +60 dias", 6, 61, 99999 }
+				    }
+				)
+

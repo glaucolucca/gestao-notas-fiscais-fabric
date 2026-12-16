@@ -1,0 +1,30 @@
+/// Lista usada só nos formulários; para filtrar e agrupar, use Dim_Fornecedores[Categoria]
+table Dim_Categoria_Servico
+	lineageTag: f6433ca6-f981-41ea-9b14-fd08309a8557
+
+	column ID_Categoria_Servico
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a62dc4b-d062-421b-af5e-95e2027a2320
+		summarizeBy: none
+		sourceColumn: ID_Categoria_Servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao_Categoria
+		dataType: string
+		lineageTag: 98917711-cc3b-4564-87e3-4b97f53dcbe8
+		summarizeBy: none
+		sourceColumn: Descricao_Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Categoria_Servico = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Categoria_Servico = Source{[Schema="dbo",Item="Dim_Categoria_Servico"]}[Data]
+				in
+				    dbo_Dim_Categoria_Servico
+

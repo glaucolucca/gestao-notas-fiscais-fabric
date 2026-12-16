@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU02",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "FormTheme-91e66562.json",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU02",
+          "path": "BaseThemes/CY26SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "FormTheme-91e66562.json",
+          "path": "FormTheme-91e66562.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "visao-geral_16795539047505883.png",
+          "path": "visao-geral_16795539047505883.png",
+          "type": "Image"
+        },
+        {
+          "name": "02-analises_105593592136056624.png",
+          "path": "02-analises_105593592136056624.png",
+          "type": "Image"
+        },
+        {
+          "name": "04-lancar-nota_15423088061700514.png",
+          "path": "04-lancar-nota_15423088061700514.png",
+          "type": "Image"
+        },
+        {
+          "name": "05-gerenciar-notas_16109543100609943.png",
+          "path": "05-gerenciar-notas_16109543100609943.png",
+          "type": "Image"
+        },
+        {
+          "name": "06-fornecedores_19747051071090872.png",
+          "path": "06-fornecedores_19747051071090872.png",
+          "type": "Image"
+        },
+        {
+          "name": "07-cadastrar-fornecedor_107811697716020038.png",
+          "path": "07-cadastrar-fornecedor_107811697716020038.png",
+          "type": "Image"
+        },
+        {
+          "name": "08-gerenciar-fornecedores_1940600933171976.png",
+          "path": "08-gerenciar-fornecedores_1940600933171976.png",
+          "type": "Image"
+        },
+        {
+          "name": "09-usuarios_104209303866705405.png",
+          "path": "09-usuarios_104209303866705405.png",
+          "type": "Image"
+        },
+        {
+          "name": "10-categorias_1041353677498014996.png",
+          "path": "10-categorias_1041353677498014996.png",
+          "type": "Image"
+        },
+        {
+          "name": "03-consultar-notas_15427004036952703.png",
+          "path": "03-consultar-notas_15427004036952703.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

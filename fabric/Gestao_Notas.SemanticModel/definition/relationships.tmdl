@@ -1,0 +1,36 @@
+relationship 35bae333-fa9b-d464-1020-507d5689f25b
+	crossFilteringBehavior: bothDirections
+	fromColumn: Fato_NotasFiscais.SK_Data_Emissao
+	toColumn: Dim_Data_Emissao.ID_Calendario
+
+relationship dc36e407-5108-727f-4a10-8718a5b0e68b
+	fromColumn: Fato_NotasFiscais.SK_Data_Pagamento
+	toColumn: Dim_Data_Pagamento.ID_Calendario
+
+relationship c386b11a-2b3c-8379-7586-b2932216fad9
+	crossFilteringBehavior: bothDirections
+	fromColumn: Fato_NotasFiscais.SK_Data_Vencimento
+	toColumn: Dim_Data_Vencimento.ID_Calendario
+
+relationship 1de0566e-9ad9-0675-3203-127f8b4aef45
+	fromColumn: Fato_NotasFiscais.SK_Forma_Pagamento
+	toColumn: Dim_Forma_Pagamento.ID_Forma_Pagamento
+
+relationship 3af94716-92af-f34a-5208-e4fa2265a933
+	fromColumn: Fato_NotasFiscais.SK_Recorrencia
+	toColumn: Dim_Recorrencia.ID_Recorrencia
+
+relationship 189ea9a2-3de6-32ae-e95e-e4feca5a9d2b
+	fromColumn: Fato_NotasFiscais.SK_Usuario
+	toColumn: Dim_Usuarios.ID_Usuario
+
+relationship 8edaa37e-7180-4744-9b7f-a98ad2d5f0ef
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Serie_Nota.ID_Nota
+	toColumn: Fato_NotasFiscais.ID_Nota
+
+relationship 8a8011bd-3eee-2024-de60-98fd65d385e0
+	fromColumn: Fato_NotasFiscais.SK_Fornecedor
+	toColumn: Dim_Fornecedores.ID_Fornecedor
+

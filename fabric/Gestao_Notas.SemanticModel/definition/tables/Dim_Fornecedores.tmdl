@@ -1,0 +1,129 @@
+table Dim_Fornecedores
+	lineageTag: 876c8d11-1988-472e-a0da-17f829053fb0
+
+	column ID_Fornecedor
+		dataType: int64
+		formatString: 0
+		lineageTag: e0ea1682-ae62-4e5d-87f9-8375d5d36ec0
+		summarizeBy: none
+		sourceColumn: ID_Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: 4546505c-dc8e-4992-b9eb-356a09500a0e
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Razao_Social
+		dataType: string
+		lineageTag: 8c69a7a3-d29d-4613-8f3b-abf10a119ae9
+		summarizeBy: none
+		sourceColumn: Razao_Social
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Fantasia
+		dataType: string
+		lineageTag: 4210b98b-6ef5-4b06-8c45-f40e360afa27
+		summarizeBy: none
+		sourceColumn: Nome_Fantasia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Contato
+		dataType: string
+		lineageTag: 2f6e6cf2-be11-4a23-843a-cb3af4d9c3b6
+		summarizeBy: none
+		sourceColumn: Nome_Contato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email_Contato
+		dataType: string
+		lineageTag: 3f7b8864-5db2-444f-91ed-62c0575b04de
+		summarizeBy: none
+		sourceColumn: Email_Contato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telefone_Contato
+		dataType: string
+		lineageTag: 79529458-61fd-4c3c-be69-fa8beb6fcceb
+		summarizeBy: none
+		sourceColumn: Telefone_Contato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 06bde421-6f2f-4e51-9dbf-fe67c6be262f
+		summarizeBy: none
+		sourceColumn: Ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da02bd8f-54a2-4dbe-8815-421ab4dcb6f7
+		summarizeBy: none
+		sourceColumn: Data_Criacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Ultima_Atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e3831a09-240b-411f-aaae-4a4669cc2f1c
+		summarizeBy: none
+		sourceColumn: Data_Ultima_Atualizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Usuario_Responsavel
+		dataType: string
+		lineageTag: 4e99e007-c858-4762-8385-3bc94c72ec2b
+		summarizeBy: none
+		sourceColumn: Usuario_Responsavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Categoria_Servico
+		dataType: int64
+		formatString: 0
+		lineageTag: 355c73d5-f7bc-4995-bb1e-1c47d4967a3f
+		summarizeBy: none
+		sourceColumn: SK_Categoria_Servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status = IF(Dim_Fornecedores[Ativo] = FALSE(), "Inativo", "Ativo")
+		dataType: string
+		lineageTag: 5c8f2d29-2917-4081-ad26-9a6941270253
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Categoria trazida para a dimensão (no banco ela continua em Dim_Categoria_Servico)
+	column Categoria
+		dataType: string
+		lineageTag: 6f1c2b8e-4d3a-4e7b-9a5c-2e8d7f1b3c40
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Fornecedores = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    Fornecedores = Value.NativeQuery(Source, "SELECT f.[ID_Fornecedor], f.[CNPJ], f.[Razao_Social], f.[Nome_Fantasia], f.[Nome_Contato], f.[Email_Contato], f.[Telefone_Contato], f.[Ativo], f.[Data_Criacao], f.[Data_Ultima_Atualizacao], f.[Usuario_Responsavel], f.[SK_Categoria_Servico], c.[Descricao_Categoria] AS [Categoria] FROM [dbo].[Dim_Fornecedores] AS f LEFT JOIN [dbo].[Dim_Categoria_Servico] AS c ON c.[ID_Categoria_Servico] = f.[SK_Categoria_Servico]", null, [EnableFolding = true])
+				in
+				    Fornecedores
+

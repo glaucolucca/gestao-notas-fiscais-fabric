@@ -1,0 +1,729 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "displayName": "Fornecedores - Filtros abertos",
+  "name": "138dd42ea3d30d7cacd3",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "fa8e18a91de38a404312",
+      "64abd083800c3a571635",
+      "42fa469c933d18e31de6",
+      "dff7d22fcc96fe57a211",
+      "f163c742eca30fe7cec0",
+      "5ec5321dc7ddb77566ef",
+      "c3c8b819029d8cd7e1f9",
+      "ff99999c04a33a6c0e50",
+      "71fb0eac2c973088b2b1",
+      "e93c1cd050c31cdc9129",
+      "2b27ab271eb3e92ce53a",
+      "5abf698d90375eda52ce",
+      "5c1748f476ca9619634e"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "b7e2d90c4a1f63e85d29",
+    "sections": {
+      "b7e2d90c4a1f63e85d29": {
+        "visualContainers": {
+          "105069ff874276a673c1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ba5c131628e08a05b490",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Valor Emitido"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Valor Emitido"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "3c30eebf0cd2ce4ae53b": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "5ec5321dc7ddb77566ef": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "74bfa98491a0069b9448",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "CNPJ"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "CNPJ"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "838344f08c7cb333a95f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bfea6aa808c504cebc00",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Saldo em Aberto"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Saldo em Aberto"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "9fa53d250e5e8217e872": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "84de9379dbe0068b16a0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fornecedores com Saldo"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fornecedores com Saldo"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "bcc9be0471f4ab5b9ecd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9e2b1a20626377d850cb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fornecedores Ativos"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fornecedores Ativos"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "c3c8b819029d8cd7e1f9": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8ec8e799087d42e85abd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Razao_Social"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Razao_Social"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "df9f207fdcc725b9a363": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "dff7d22fcc96fe57a211": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7e4a46914381c3de8546",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Categoria"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Categoria"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e0047d32f45c4ceb2483": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0841b0c9e877a009d0c8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Razao_Social"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "64c85208e28335989d46",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Nome_Fantasia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f90bab32ea0d6d29009c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "CNPJ"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8f6e12025c37bc0b9593",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Categoria Fornecedor"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9ba0b54e393a2d418820",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Nome_Contato"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1e740ab907a9070870b9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Email_Contato"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7911c1a2aa49a711e2ba",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Telefone_Contato"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "112a6005a5516e11db2a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1391dba4c5b1a4059487",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Qtd Notas Fornecedor"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "010fde6124b00d93d5c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Valor Emitido"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ffb94d4696b2cac381d5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Saldo em Aberto"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5dcb1e8ceac2d3746482",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Ultima Nota Fornecedor"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Razao_Social"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "f163c742eca30fe7cec0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7a90d7af3e9203401599",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Fornecedores"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b6a66d1dce9718a79043": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d02e7d6ac740d7331481": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "569e805795d76a81632e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0ed7a441999c6944107a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "9f0fb62fb8c05495c821": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d17f7559ba35d53ed50d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ce6641d550a47272d02c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "1c8e3275010642c00053": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "c416a78cd6595cc6be9b": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "c4796804ed0db819dcc0": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "64abd083800c3a571635": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "42fa469c933d18e31de6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ff99999c04a33a6c0e50": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "71fb0eac2c973088b2b1": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "e93c1cd050c31cdc9129": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "2b27ab271eb3e92ce53a": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "5abf698d90375eda52ce": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "5c1748f476ca9619634e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "fa8e18a91de38a404312": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

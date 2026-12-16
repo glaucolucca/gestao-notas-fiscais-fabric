@@ -1,0 +1,103 @@
+table Dim_Data_Vencimento
+	lineageTag: b60f43ad-7a0c-4262-9b6f-e298d8e0c663
+
+	column ID_Calendario
+		dataType: int64
+		formatString: 0
+		lineageTag: d0f14057-765b-4023-b240-2186f686d86e
+		summarizeBy: none
+		sourceColumn: ID_Calendario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f65b5648-0996-46c2-b8b5-e22dc1526c0f
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: bcf9bfbd-ac42-4a5f-8973-d13feaf631ba
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: d41737d6-ceae-4c62-9c49-62bd782995ca
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes
+		dataType: string
+		lineageTag: ff147fcf-0874-494c-8e43-f9ec1f57e13e
+		summarizeBy: none
+		sourceColumn: Nome_Mes
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes_Maiusculo
+		dataType: string
+		lineageTag: 6816942e-fd8f-46d3-a0ee-6c51acda22ac
+		summarizeBy: none
+		sourceColumn: Nome_Mes_Maiusculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Abreviado
+		dataType: string
+		lineageTag: 7ac7fdce-41bd-4f3a-b2fb-3faf5ba8544e
+		summarizeBy: none
+		sourceColumn: Mes_Abreviado
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: f189b163-eed3-484b-a5bb-9e2c67283991
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana
+		dataType: string
+		lineageTag: 0df5ca26-7e7b-419a-9f53-55dd21aaef17
+		summarizeBy: none
+		sourceColumn: Dia_Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia = DAY(Dim_Data_Vencimento[Data])
+		dataType: int64
+		formatString: 0
+		lineageTag: dd4b8fd8-4c78-483f-833f-0c7d15b6e583
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Data_Vencimento = m
+		mode: dual
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Data_Vencimento = Source{[Schema="dbo",Item="Dim_Data_Vencimento"]}[Data]
+				in
+				    dbo_Dim_Data_Vencimento
+

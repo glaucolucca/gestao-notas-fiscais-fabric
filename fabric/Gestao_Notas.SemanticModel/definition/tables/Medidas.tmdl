@@ -1,0 +1,1216 @@
+table Medidas
+	isHidden
+	lineageTag: ff898d09-ce8a-4b79-8536-98e368be94aa
+
+	measure 'Param SK Fornecedor' = SELECTEDVALUE(Dim_Fornecedores[ID_Fornecedor])
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: 8ec2f698-b1e2-4192-8377-aa82022de26a
+
+	/// CROSSFILTER evita que os outros slicers (pela relação bidirecional com a fato) zerem a data
+	measure 'Param SK Data Emissao' =
+			// Sem filtro, o seletor mostra a 1ª data da faixa (hoje - 1 mês), então usa ela
+			IF(
+			    ISFILTERED(Dim_Data_Emissao[Data]),
+			    CALCULATE(MIN(Dim_Data_Emissao[ID_Calendario]), CROSSFILTER(Fato_NotasFiscais[SK_Data_Emissao], Dim_Data_Emissao[ID_Calendario], OneWay)),
+			    COALESCE(CALCULATE(SELECTEDVALUE(Dim_Data_Emissao[ID_Calendario]), CROSSFILTER(Fato_NotasFiscais[SK_Data_Emissao], Dim_Data_Emissao[ID_Calendario], OneWay)), CALCULATE(MIN(Dim_Data_Emissao[ID_Calendario]), REMOVEFILTERS(), CROSSFILTER(Fato_NotasFiscais[SK_Data_Emissao], Dim_Data_Emissao[ID_Calendario], OneWay), Dim_Data_Emissao[Data] >= EDATE(TODAY() + 1, -1)))
+			)
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: 9aaad511-c426-4da4-b97a-4448420cbea4
+
+	/// CROSSFILTER evita que os outros slicers (pela relação bidirecional com a fato) zerem a data
+	measure 'Param SK Data Vencimento' =
+			// Sem filtro, o seletor mostra a 1ª data da faixa (hoje - 1 mês), então usa ela
+			IF(
+			    ISFILTERED(Dim_Data_Vencimento[Data]),
+			    CALCULATE(MIN(Dim_Data_Vencimento[ID_Calendario]), CROSSFILTER(Fato_NotasFiscais[SK_Data_Vencimento], Dim_Data_Vencimento[ID_Calendario], OneWay)),
+			    COALESCE(CALCULATE(SELECTEDVALUE(Dim_Data_Vencimento[ID_Calendario]), CROSSFILTER(Fato_NotasFiscais[SK_Data_Vencimento], Dim_Data_Vencimento[ID_Calendario], OneWay)), CALCULATE(MIN(Dim_Data_Vencimento[ID_Calendario]), REMOVEFILTERS(), CROSSFILTER(Fato_NotasFiscais[SK_Data_Vencimento], Dim_Data_Vencimento[ID_Calendario], OneWay), Dim_Data_Vencimento[Data] >= EDATE(TODAY() + 1, -1)))
+			)
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: c01e213c-2efe-4e35-b385-e0a45dae4383
+
+	measure 'Param SK Data Pagamento' =
+			// "Hoje" marcado usa hoje; sem filtro, usa a 1ª data da faixa, a mostrada no seletor
+			IF(
+			    ISFILTERED(Atalho_Data[Pagamento]),
+			    CALCULATE(MAX(Dim_Data_Pagamento[ID_Calendario]), REMOVEFILTERS(), CROSSFILTER(Fato_NotasFiscais[SK_Data_Pagamento], Dim_Data_Pagamento[ID_Calendario], OneWay), Dim_Data_Pagamento[Data] = TODAY()),
+			    IF(
+			        ISFILTERED(Dim_Data_Pagamento[Data]),
+			        CALCULATE(MIN(Dim_Data_Pagamento[ID_Calendario]), CROSSFILTER(Fato_NotasFiscais[SK_Data_Pagamento], Dim_Data_Pagamento[ID_Calendario], OneWay)),
+			        COALESCE(CALCULATE(SELECTEDVALUE(Dim_Data_Pagamento[ID_Calendario]), CROSSFILTER(Fato_NotasFiscais[SK_Data_Pagamento], Dim_Data_Pagamento[ID_Calendario], OneWay)), CALCULATE(MIN(Dim_Data_Pagamento[ID_Calendario]), REMOVEFILTERS(), CROSSFILTER(Fato_NotasFiscais[SK_Data_Pagamento], Dim_Data_Pagamento[ID_Calendario], OneWay), Dim_Data_Pagamento[Data] >= EDATE(TODAY() + 1, -1)))
+			    )
+			)
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: ea0d470d-6c64-41c7-b679-7e380ab190cb
+
+	measure 'Param SK Forma Pagamento' = SELECTEDVALUE(Dim_Forma_Pagamento[ID_Forma_Pagamento])
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: e80a6a5e-ee4d-4437-9d5f-d3fe83ee72e4
+
+	measure 'Param SK Recorrencia' = SELECTEDVALUE(Dim_Recorrencia[ID_Recorrencia])
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: 93c09d9d-74ba-4193-8123-66e040f788be
+
+	measure 'Param Email Usuario' = SELECTEDVALUE(Dim_Usuarios[Email_Usuario])
+		displayFolder: Parametros Usuario
+		lineageTag: 931da4c6-b7d7-44a6-94ad-e5a02dc0608c
+
+	measure 'Param SK Categoria Servico' = SELECTEDVALUE(Dim_Categoria_Servico[ID_Categoria_Servico])
+		formatString: 0
+		displayFolder: Parametros Fornecedor
+		lineageTag: 4f1f6b8e-9f0b-4d2a-8e3b-6c7a0e9a1b5c
+
+	measure 'Valor Emitido' = CALCULATE(SUM(Fato_NotasFiscais[Valor_Total]), Fato_NotasFiscais[Cancelada] = FALSE())
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: 81701dbb-639b-4be3-95b5-3a1cbb44e0e5
+
+	measure 'Valor Pago' = CALCULATE(SUM(Fato_NotasFiscais[Valor_Pago]), Fato_NotasFiscais[Cancelada] = FALSE())
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: 75f43816-e64b-4861-bc53-007b0eee7586
+
+	/// Nota sem data de pagamento e não cancelada
+	measure 'Saldo em Aberto' = CALCULATE(SUM(Fato_NotasFiscais[Valor_Total]), Fato_NotasFiscais[Cancelada] = FALSE(), ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento]))
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: 3e69f3ab-3a2b-4a8d-ad20-2f9456f830d6
+
+	measure 'Valor Vencido' = CALCULATE([Saldo em Aberto], KEEPFILTERS(Dim_Data_Vencimento[Data] < TODAY()))
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: ce4b7a47-1a31-44c7-a8ae-f6127a3fc175
+
+	measure 'A Vencer 30 Dias' =
+			VAR hoje = TODAY()
+			RETURN
+			    CALCULATE(
+			        [Saldo em Aberto],
+			        KEEPFILTERS(Dim_Data_Vencimento[Data] >= hoje && Dim_Data_Vencimento[Data] <= hoje + 30)
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: bd04be4f-d681-4bd9-a6e2-268dba2f31ec
+
+	measure 'Qtd Notas' = CALCULATE(COUNTROWS(Fato_NotasFiscais), Fato_NotasFiscais[Cancelada] = FALSE())
+		formatString: #,0
+		displayFolder: Dashboard
+		lineageTag: f8940603-e766-463c-bb93-ad0bdd754f17
+
+	measure 'Qtd Notas em Aberto' = CALCULATE([Qtd Notas], ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento]))
+		formatString: #,0
+		displayFolder: Dashboard
+		lineageTag: c96fb2e4-bb0b-4925-965a-3c63fc570b47
+
+	measure 'Qtd Notas Vencidas' = CALCULATE([Qtd Notas em Aberto], KEEPFILTERS(Dim_Data_Vencimento[Data] < TODAY()))
+		formatString: #,0
+		displayFolder: Dashboard
+		lineageTag: 93c95413-d70c-410d-95e4-fd591494df5d
+
+	measure 'Qtd Notas Canceladas' = CALCULATE(COUNTROWS(Fato_NotasFiscais), Fato_NotasFiscais[Cancelada] = TRUE())
+		formatString: #,0
+		displayFolder: Dashboard
+		lineageTag: 2b59bbb4-f4fb-4910-b6ec-3c66919ca4ae
+
+	measure 'Ticket Medio' = DIVIDE([Valor Emitido], [Qtd Notas])
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: f6f78215-6633-411b-8b55-8772c1fc9bf8
+
+	measure '% Pago' = DIVIDE([Valor Pago], [Valor Emitido])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 0d148e6d-95bd-4701-b0ea-4e22d7749448
+
+	/// Das notas pagas, quantas foram pagas até o vencimento
+	measure '% Pago no Prazo' =
+			VAR pagas =
+			    FILTER(Fato_NotasFiscais, Fato_NotasFiscais[Cancelada] = FALSE() && NOT ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento]))
+			VAR noPrazo =
+			    COUNTROWS(FILTER(pagas, RELATED(Dim_Data_Pagamento[Data]) <= RELATED(Dim_Data_Vencimento[Data])))
+			RETURN
+			    DIVIDE(noPrazo, COUNTROWS(pagas))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Dashboard
+		lineageTag: 397b1606-df80-4812-9ec3-c9a70109b8ec
+
+	/// Média de dias entre emissão e pagamento
+	measure 'Prazo Medio Pagamento' =
+			AVERAGEX(
+			    FILTER(Fato_NotasFiscais, Fato_NotasFiscais[Cancelada] = FALSE() && NOT ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento])),
+			    DATEDIFF(RELATED(Dim_Data_Emissao[Data]), RELATED(Dim_Data_Pagamento[Data]), DAY)
+			)
+		formatString: #,0.0
+		displayFolder: Dashboard
+		lineageTag: 6f02ae7c-ed61-46cd-8d8c-cf3e09279ed1
+
+	/// Só os 10 fornecedores de maior valor no contexto
+	measure 'Valor Emitido Top 10' =
+			VAR v = [Valor Emitido]
+			RETURN
+			    IF(
+			        NOT ISBLANK(v)
+			            && RANKX(ALLSELECTED(Dim_Fornecedores[Razao_Social]), [Valor Emitido], , DESC, Dense) <= 10,
+			        v
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: f6038608-bcf0-4d76-94c2-1f47979270b6
+
+	measure 'Saldo por Faixa' =
+			VAR hoje = TODAY()
+			VAR diaMin = MIN(Faixa_Vencimento[Dias_Min])
+			VAR diaMax = MAX(Faixa_Vencimento[Dias_Max])
+			RETURN
+			    CALCULATE(
+			        [Saldo em Aberto],
+			        KEEPFILTERS(Dim_Data_Vencimento[Data] >= hoje + diaMin && Dim_Data_Vencimento[Data] <= hoje + diaMax)
+			    )
+		formatString: \R$ #,0.00
+		displayFolder: Dashboard
+		lineageTag: 098930bb-219b-4ae2-8fb5-57c76e7c1b64
+
+	measure 'Cor Faixa' =
+			// vermelho para atrasadas (mais escuro = mais atraso), amarelo para o mês, roxo para o futuro
+			SWITCH(
+			    MIN(Faixa_Vencimento[Ordem]),
+			    1, "#C2404B",
+			    2, "#EF6F6C",
+			    3, "#F4A3A1",
+			    4, "#F5B300",
+			    5, "#8E7CC3",
+			    "#5B4E96"
+			)
+		displayFolder: Dashboard
+		lineageTag: 18049c37-a112-4de3-8077-7af272dbcba6
+
+	/// Negativo = dias em atraso. Vazio quando a nota já foi paga
+	measure 'Dias para Vencer' =
+			IF(
+			    NOT ISBLANK([Saldo em Aberto]),
+			    INT(MAX(Dim_Data_Vencimento[Data]) - TODAY())
+			)
+		formatString: 0
+		displayFolder: Dashboard
+		lineageTag: 4cd4310c-eb9c-4deb-a5c8-fac949c56e9b
+
+	measure 'Situacao Vencimento' =
+			VAR d = [Dias para Vencer]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(d), BLANK(),
+			        d < -1, "Vencida há " & -d & " dias",
+			        d = -1, "Vencida há 1 dia",
+			        d = 0, "Vence hoje",
+			        d = 1, "Vence amanhã",
+			        "Vence em " & d & " dias"
+			    )
+		displayFolder: Dashboard
+		lineageTag: 05fc198a-4b86-41b0-ab00-d4210d60e1bf
+
+	measure 'Cor Dias Vencer' =
+			VAR d = [Dias para Vencer]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(d), BLANK(), d < 0, "#C4314B", d <= 7, "#9A6B00", "#262B36")
+		displayFolder: Dashboard
+		lineageTag: 61001117-a338-44d2-911d-7a086136eae9
+
+	measure 'Insight Tendencia' =
+			VAR ultimaData = CALCULATE(MAX(Dim_Data_Emissao[Data]), Fato_NotasFiscais[Cancelada] = FALSE())
+			VAR inicioMes = DATE(YEAR(ultimaData), MONTH(ultimaData), 1)
+			VAR inicioAnterior = EDATE(inicioMes, -1)
+			VAR fimMes = EOMONTH(ultimaData, 0)
+			VAR atual =
+			    CALCULATE([Valor Emitido], REMOVEFILTERS(Dim_Data_Emissao), Dim_Data_Emissao[Data] >= inicioMes, Dim_Data_Emissao[Data] <= fimMes)
+			VAR anterior =
+			    CALCULATE([Valor Emitido], REMOVEFILTERS(Dim_Data_Emissao), Dim_Data_Emissao[Data] >= inicioAnterior, Dim_Data_Emissao[Data] < inicioMes)
+			VAR nomeMes =
+			    CALCULATE(SELECTEDVALUE(Dim_Data_Emissao[Mes_Ano]), REMOVEFILTERS(Dim_Data_Emissao), Dim_Data_Emissao[Data] = ultimaData)
+			VAR variacao = DIVIDE(atual - anterior, anterior)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ultimaData), "Sem notas no período selecionado.",
+			        ISBLANK(anterior), "Em " & nomeMes & " foram emitidos " & FORMAT(atual, "\R$ #,0", "pt-BR") & ". Não há notas no mês anterior para comparar.",
+			        "Em " & nomeMes & " foram emitidos " & FORMAT(atual, "\R$ #,0", "pt-BR") & ", "
+			            & IF(variacao >= 0, "alta", "queda") & " de " & FORMAT(ABS(variacao), "0.0%", "pt-BR") & " sobre o mês anterior."
+			    )
+		displayFolder: Dashboard
+		lineageTag: bd2db169-4972-4464-ad1b-3abb38f31636
+
+	measure 'Insight Concentracao' =
+			VAR total = [Valor Emitido]
+			VAR comNota = FILTER(VALUES(Dim_Fornecedores[Razao_Social]), NOT ISBLANK([Valor Emitido]))
+			VAR maior = TOPN(1, comNota, [Valor Emitido], DESC)
+			VAR nome = MAXX(maior, Dim_Fornecedores[Razao_Social])
+			VAR valorMaior = CALCULATE([Valor Emitido], maior)
+			RETURN
+			    IF(
+			        ISBLANK(total),
+			        "Sem notas no período selecionado.",
+			        nome & " concentra " & FORMAT(DIVIDE(valorMaior, total), "0.0%", "pt-BR") & " do valor emitido, entre "
+			            & COUNTROWS(comNota) & " fornecedores com notas."
+			    )
+		displayFolder: Dashboard
+		lineageTag: f71f54fc-533a-48f4-9ad6-78bd58e4134b
+
+	measure 'Insight Vencidos' =
+			VAR n = [Qtd Notas Vencidas]
+			VAR maisAntiga =
+			    CALCULATE(
+			        MIN(Dim_Data_Vencimento[Data]),
+			        Fato_NotasFiscais[Cancelada] = FALSE(),
+			        ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento]),
+			        KEEPFILTERS(Dim_Data_Vencimento[Data] < TODAY())
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(n) || n = 0,
+			        "Nenhuma nota vencida em aberto.",
+			        n & IF(n = 1, " nota vencida soma ", " notas vencidas somam ") & FORMAT([Valor Vencido], "\R$ #,0", "pt-BR")
+			            & ". A mais antiga está há " & INT(TODAY() - maisAntiga) & " dias em atraso."
+			    )
+		displayFolder: Dashboard
+		lineageTag: 932d8323-2444-4001-91ff-c11f8699394c
+
+	measure 'Insight Proximos Vencimentos' =
+			VAR hoje = TODAY()
+			VAR v7 = CALCULATE([Saldo em Aberto], KEEPFILTERS(Dim_Data_Vencimento[Data] >= hoje && Dim_Data_Vencimento[Data] <= hoje + 7))
+			VAR n7 = CALCULATE([Qtd Notas em Aberto], KEEPFILTERS(Dim_Data_Vencimento[Data] >= hoje && Dim_Data_Vencimento[Data] <= hoje + 7))
+			VAR v30 = [A Vencer 30 Dias]
+			RETURN
+			    IF(
+			        ISBLANK(v30),
+			        "Nada a vencer nos próximos 30 dias.",
+			        IF(ISBLANK(v7), "Nada vence nos próximos 7 dias", FORMAT(v7, "\R$ #,0", "pt-BR") & " vencem nos próximos 7 dias (" & n7 & IF(n7 = 1, " nota)", " notas)"))
+			            & ". Em 30 dias: " & FORMAT(v30, "\R$ #,0", "pt-BR") & "."
+			    )
+		displayFolder: Dashboard
+		lineageTag: d2ab39b4-1341-400f-8a92-1660a7473512
+
+	measure 'Insight Pontualidade' =
+			VAR p = [% Pago no Prazo]
+			RETURN
+			    IF(
+			        ISBLANK(p),
+			        "Nenhuma nota paga no período selecionado.",
+			        FORMAT(p, "0%", "pt-BR") & " das notas pagas foram quitadas até o vencimento. Prazo médio entre emissão e pagamento: "
+			            & FORMAT([Prazo Medio Pagamento], "0", "pt-BR") & " dias."
+			    )
+		displayFolder: Dashboard
+		lineageTag: b5980dfe-4fb4-408e-81b4-41ed0c9faab3
+
+	measure 'Emissao Nota' = MAXX(Fato_NotasFiscais, RELATED(Dim_Data_Emissao[Data]))
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: 126ffac8-f4b3-4f05-96a7-9016d6520c0b
+
+	measure 'Vencimento Nota' = MAXX(Fato_NotasFiscais, RELATED(Dim_Data_Vencimento[Data]))
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: 31703cbc-1c93-482f-bec6-1a0d740abaaf
+
+	measure 'Pagamento Nota' = MAXX(Fato_NotasFiscais, RELATED(Dim_Data_Pagamento[Data]))
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: 9321b378-5a6d-4c22-b139-a7b7b6696952
+
+	/// Inclui canceladas: é o valor do documento
+	measure 'Valor Nota' = SUM(Fato_NotasFiscais[Valor_Total])
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: 5127e7d8-f982-4cdc-9c6d-12da490ea533
+
+	measure 'Valor Pago Nota' =
+			VAR v = SUM(Fato_NotasFiscais[Valor_Pago])
+			RETURN IF(v <> 0, v)
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: f30ea96c-9cf0-4ee4-afcc-56e3ea3fbd37
+
+	measure 'Forma Pagamento Nota' = MAXX(Fato_NotasFiscais, RELATED(Dim_Forma_Pagamento[Descricao_Forma_Pagamento]))
+		displayFolder: Consulta
+		lineageTag: 9b5ebceb-d889-48f3-b1c3-38c590e8d42b
+
+	measure 'Recorrencia Nota' = MAXX(Fato_NotasFiscais, RELATED(Dim_Recorrencia[Descricao_Recorrencia]))
+		displayFolder: Consulta
+		lineageTag: ebde09d0-3a41-4439-a83b-7919c9723a0a
+
+	measure 'Responsavel Nota' = MAXX(Fato_NotasFiscais, COALESCE(RELATED(Dim_Usuarios[Nome_Completo]), RELATED(Dim_Usuarios[Email_Usuario])))
+		displayFolder: Consulta
+		lineageTag: 4eee25d0-fe9c-423b-9637-542ec45ddc56
+
+	/// Manual ou gerada pela rotina de recorrência
+	measure 'Lancamento Nota' =
+			IF(
+			    HASONEVALUE(Fato_NotasFiscais[ID_Nota]),
+			    IF(ISBLANK(MAX(Fato_NotasFiscais[ID_Nota_Origem])), "Manual", "Recorrência")
+			)
+		displayFolder: Consulta
+		lineageTag: ee657afb-8a58-4598-b014-94cebb560e73
+
+	/// Vence em breve = em aberto e vence em até 7 dias
+	measure 'Situacao Nota' =
+			IF(
+			    HASONEVALUE(Fato_NotasFiscais[ID_Nota]),
+			    VAR cancelada = SELECTEDVALUE(Fato_NotasFiscais[Cancelada])
+			    VAR paga = NOT ISBLANK(MAX(Fato_NotasFiscais[SK_Data_Pagamento]))
+			    VAR dias = INT([Vencimento Nota] - TODAY())
+			    RETURN
+			        SWITCH(
+			            TRUE(),
+			            cancelada, "Cancelada",
+			            paga, "Paga",
+			            dias < 0, "Vencida",
+			            dias <= 7, "Vence em breve",
+			            "Em aberto"
+			        )
+			)
+		displayFolder: Consulta
+		lineageTag: 7902f4f8-9c66-4191-8cfc-08515bdcc916
+
+	measure 'Cor Situacao' =
+			SWITCH(
+			    [Situacao Nota],
+			    "Vencida", "#C4314B",
+			    "Vence em breve", "#9A6B00",
+			    "Em aberto", "#0F6CBD",
+			    "Paga", "#107C41",
+			    "Cancelada", "#9AA1AD"
+			)
+		displayFolder: Consulta
+		lineageTag: bdf816b2-28be-4e49-95cf-e68ef6516847
+
+	/// 1 = a nota passa no filtro de situação (usado como filtro da tabela)
+	measure 'Filtro Situacao' =
+			VAR s = [Situacao Nota]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(s), 0,
+			        // sem filtro de situação, as canceladas ficam de fora, como em Valor Emitido
+			        NOT ISFILTERED(Situacao_Nota[Situacao]), IF(s = "Cancelada", 0, 1),
+			        s IN VALUES(Situacao_Nota[Situacao]), 1,
+			        0
+			    )
+		formatString: 0
+		displayFolder: Consulta
+		lineageTag: b3efd165-17ac-4947-9e8a-0daa33c318f1
+
+	measure 'Qtd Notas Consulta' = COUNTROWS(FILTER(VALUES(Fato_NotasFiscais[ID_Nota]), [Filtro Situacao] = 1)) + 0
+		formatString: #,0
+		displayFolder: Consulta
+		lineageTag: 0b3495f1-a640-4580-be39-31f275bc7e24
+
+	measure 'Valor Consulta' = SUMX(FILTER(VALUES(Fato_NotasFiscais[ID_Nota]), [Filtro Situacao] = 1), CALCULATE(SUM(Fato_NotasFiscais[Valor_Total]))) + 0
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: 523da51c-17ae-407c-81a9-3f55d6a04251
+
+	measure 'Valor Pago Consulta' = SUMX(FILTER(VALUES(Fato_NotasFiscais[ID_Nota]), [Filtro Situacao] = 1), CALCULATE(SUM(Fato_NotasFiscais[Valor_Pago]))) + 0
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: 19ef65fe-7992-45f1-aae5-431ac1489822
+
+	/// Saldo em aberto das notas que passam nos filtros
+	measure 'Saldo Consulta' = SUMX(FILTER(VALUES(Fato_NotasFiscais[ID_Nota]), [Filtro Situacao] = 1), [Saldo em Aberto]) + 0
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: e9871144-d281-415d-a6a6-ff76e501d93b
+
+	measure 'Categoria Fornecedor' = MAX(Dim_Fornecedores[Categoria])
+		displayFolder: Consulta
+		lineageTag: 9e4abc8c-6fd5-43ec-802d-a393e2b7f9b1
+
+	/// Zero em vez de vazio para o fornecedor sem nota continuar na tabela
+	measure 'Qtd Notas Fornecedor' = [Qtd Notas] + 0
+		formatString: #,0
+		displayFolder: Consulta
+		lineageTag: 5d5345e6-295d-401d-849b-caa556e5d4fd
+
+	measure 'Ultima Nota Fornecedor' = CALCULATE(MAXX(Fato_NotasFiscais, RELATED(Dim_Data_Emissao[Data])), Fato_NotasFiscais[Cancelada] = FALSE())
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: 1c8c6588-29b6-4694-a59a-23d205ea93fc
+
+	measure 'Cor Status Fornecedor' = IF(SELECTEDVALUE(Dim_Fornecedores[Status]) = "Inativo", "#9AA1AD", "#107C41")
+		displayFolder: Consulta
+		lineageTag: 8575c5bc-8ff6-4129-9a12-0f6365e0bdbe
+
+	measure 'Fornecedores Ativos' = CALCULATE(COUNTROWS(Dim_Fornecedores), Dim_Fornecedores[Status] = "Ativo") + 0
+		formatString: #,0
+		displayFolder: Consulta
+		lineageTag: 5cb32120-19ae-4895-bf43-baa20ebf8aae
+
+	/// Fornecedores com pelo menos uma nota em aberto
+	measure 'Fornecedores com Saldo' = COUNTROWS(FILTER(VALUES(Dim_Fornecedores[ID_Fornecedor]), NOT ISBLANK([Saldo em Aberto]))) + 0
+		formatString: #,0
+		displayFolder: Consulta
+		lineageTag: fb79d44f-a348-4ceb-bf51-2bb552180fa1
+
+	/// Perfil do usuário na tabela da página Usuários
+	measure 'Perfil Usuario' = IF(SELECTEDVALUE(Dim_Usuarios[Admin]), "Administrador", "Usuário")
+		displayFolder: Parametros Usuario
+		lineageTag: 6a1e9c3d-2b7f-4d58-8e04-f3a9b2c1d7e6
+
+	/// Texto do botão que liga/desliga o perfil de administrador do usuário selecionado
+	measure 'Texto Botao Admin' =
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Param Email Usuario]), "Selecione um usuário",
+			    SELECTEDVALUE(Dim_Usuarios[Admin]), "Remover administrador",
+			    "Tornar administrador"
+			)
+		displayFolder: Parametros Usuario
+		lineageTag: 0c7d4e2a-9f61-4b3e-a8d5-7e2f1b6c9a04
+
+	/// Rótulo do botão que abre o painel de filtros do dashboard, com a quantidade de filtros aplicados
+	measure 'Texto Botao Filtros Dashboard' =
+			VAR _qtd =
+			    INT(ISFILTERED(Dim_Data_Emissao))
+			    + INT(ISFILTERED(Dim_Fornecedores[Razao_Social]))
+			    + INT(ISFILTERED(Dim_Fornecedores[Categoria]))
+			    + INT(ISFILTERED(Dim_Forma_Pagamento[Descricao_Forma_Pagamento]))
+			    + INT(ISFILTERED(Dim_Recorrencia[Descricao_Recorrencia]))
+			    + INT(ISFILTERED(Dim_Usuarios[Nome_Completo]))
+			RETURN
+			    IF(_qtd = 0, "Filtros", "Filtros  (" & _qtd & ")")
+		displayFolder: Navegacao
+		lineageTag: 2e10d94d-ab01-4433-8a6d-461493585974
+
+	/// Rótulo do botão que abre o painel de filtros da página Consultar Notas
+	measure 'Texto Botao Filtros Consulta' =
+			VAR _qtd =
+			    INT(ISFILTERED(Fato_NotasFiscais[Num_Nota]))
+			    + INT(ISFILTERED(Dim_Data_Emissao))
+			    + INT(ISFILTERED(Dim_Fornecedores[Razao_Social]))
+			    + INT(ISFILTERED(Dim_Fornecedores[Categoria]))
+			    + INT(ISFILTERED(Dim_Usuarios[Nome_Completo]))
+			    + INT(ISFILTERED(Situacao_Nota[Situacao]))
+			RETURN
+			    IF(_qtd = 0, "Filtros", "Filtros  (" & _qtd & ")")
+		displayFolder: Navegacao
+		lineageTag: a1280573-c964-4a44-a93f-d4197531e3fc
+
+	/// Rótulo do botão que abre o painel de filtros da página Fornecedores
+	measure 'Texto Botao Filtros Fornecedores' =
+			VAR _qtd =
+			    INT(ISFILTERED(Dim_Fornecedores[Razao_Social]))
+			    + INT(ISFILTERED(Dim_Fornecedores[CNPJ]))
+			    + INT(ISFILTERED(Dim_Fornecedores[Categoria]))
+			    + INT(ISFILTERED(Dim_Fornecedores[Status]))
+			RETURN
+			    IF(_qtd = 0, "Filtros", "Filtros  (" & _qtd & ")")
+		displayFolder: Navegacao
+		lineageTag: b97e3af1-8056-476d-aa8c-8de29c3dc9a2
+
+	/// Resumo do lançamento: fornecedor escolhido no slicer
+	measure 'Resumo Fornecedor' = COALESCE(SELECTEDVALUE(Dim_Fornecedores[Razao_Social]), "Selecione")
+		displayFolder: Paineis
+		lineageTag: 6c581e73-728d-45ae-87be-e9f5ccd86df1
+
+	/// Resumo do lançamento: categoria do fornecedor escolhido
+	measure 'Resumo Categoria' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE([Categoria Fornecedor], "Sem categoria"), "—")
+		displayFolder: Paineis
+		lineageTag: 12c0307e-466f-4728-ba62-5e8383f4342a
+
+	/// Resumo do lançamento: data de emissão escolhida (lida pela SK para não sofrer filtro da fato)
+	measure 'Resumo Emissao' =
+			VAR _sk = [Param SK Data Emissao]
+			RETURN
+			    IF(
+			        ISBLANK(_sk),
+			        "Selecione",
+			        FORMAT(CALCULATE(MAX(Dim_Data_Emissao[Data]), REMOVEFILTERS(), Dim_Data_Emissao[ID_Calendario] = _sk), "dd/MM/yyyy")
+			    )
+		displayFolder: Paineis
+		lineageTag: 098bc458-5b89-4df0-a744-987abbb7a758
+
+	/// Resumo do lançamento: vencimento escolhido e quantos dias faltam
+	measure 'Resumo Vencimento' =
+			VAR _sk = [Param SK Data Vencimento]
+			VAR _data = CALCULATE(MAX(Dim_Data_Vencimento[Data]), REMOVEFILTERS(), Dim_Data_Vencimento[ID_Calendario] = _sk)
+			VAR _dias = INT(_data - TODAY())
+			RETURN
+			    IF(
+			        ISBLANK(_sk),
+			        "Selecione",
+			        FORMAT(_data, "dd/MM/yyyy")
+			            & SWITCH(
+			                TRUE(),
+			                _dias = 0, "  (vence hoje)",
+			                _dias = 1, "  (amanhã)",
+			                _dias > 1, "  (em " & _dias & " dias)",
+			                "  (já vencida)"
+			            )
+			    )
+		displayFolder: Paineis
+		lineageTag: 7f6a0d7f-924a-41ee-8fb7-7914cfb4ce6e
+
+	/// Resumo do lançamento: recorrência escolhida
+	measure 'Resumo Recorrencia' = COALESCE(SELECTEDVALUE(Dim_Recorrencia[Descricao_Recorrencia]), "Selecione")
+		displayFolder: Paineis
+		lineageTag: 28ac952b-8e8f-439e-8fcc-f8d57d6c791a
+
+	/// Resumo do lançamento: forma e data de pagamento (só quando a nota é lançada como paga)
+	measure 'Resumo Pagamento' =
+			VAR _forma = SELECTEDVALUE(Dim_Forma_Pagamento[Descricao_Forma_Pagamento])
+			VAR _sk = [Param SK Data Pagamento]
+			VAR _data = CALCULATE(MAX(Dim_Data_Pagamento[Data]), REMOVEFILTERS(), Dim_Data_Pagamento[ID_Calendario] = _sk)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_forma) && ISBLANK(_sk), "Pendente",
+			        ISBLANK(_sk), _forma,
+			        ISBLANK(_forma), "Pago em " & FORMAT(_data, "dd/MM/yyyy"),
+			        _forma & " em " & FORMAT(_data, "dd/MM/yyyy")
+			    )
+		displayFolder: Paineis
+		lineageTag: cc1a12ee-b01d-4cd3-9071-4c726d775c6b
+
+	/// Resumo do lançamento: quanto o fornecedor escolhido já tem em aberto
+	measure 'Resumo Saldo Fornecedor' =
+			VAR _forn = [Param SK Fornecedor]
+			RETURN
+			    IF(
+			        ISBLANK(_forn),
+			        "—",
+			        FORMAT(
+			            CALCULATE([Saldo em Aberto], REMOVEFILTERS(), Dim_Fornecedores[ID_Fornecedor] = _forn) + 0,
+			            "R$ #,0.00", "pt-BR"
+			        )
+			    )
+		displayFolder: Paineis
+		lineageTag: 3d16a4e7-6016-466b-9600-b2be95b1277a
+
+	/// 1 nas 5 notas lançadas mais recentemente (respeita a RLS: cada usuário vê os próprios lançamentos)
+	measure 'Flag Ultimo Lancamento' =
+			VAR _ultimas =
+			    TOPN(
+			        5,
+			        CALCULATETABLE(
+			            SUMMARIZE(Fato_NotasFiscais, Fato_NotasFiscais[ID_Nota], Fato_NotasFiscais[Data_Criacao]),
+			            REMOVEFILTERS()
+			        ),
+			        Fato_NotasFiscais[Data_Criacao], DESC
+			    )
+			VAR _ids = SELECTCOLUMNS(_ultimas, "ID", Fato_NotasFiscais[ID_Nota])
+			RETURN
+			    IF(NOT ISEMPTY(FILTER(VALUES(Fato_NotasFiscais[ID_Nota]), Fato_NotasFiscais[ID_Nota] IN _ids)), 1)
+		formatString: 0
+		displayFolder: Paineis
+		lineageTag: c24e1f2e-6e70-45a4-90de-e4792d7e1763
+
+	/// Valor da nota na tabela de últimos lançamentos
+	measure 'Valor Ultimo Lancamento' = IF([Flag Ultimo Lancamento] = 1, SUM(Fato_NotasFiscais[Valor_Total]))
+		formatString: \R$ #,0.00
+		displayFolder: Paineis
+		lineageTag: 21dce9b5-c17a-4b02-a364-7e959db688bc
+
+	/// Data/hora do lançamento na tabela de últimos lançamentos
+	measure 'Data Ultimo Lancamento' = IF([Flag Ultimo Lancamento] = 1, MAX(Fato_NotasFiscais[Data_Criacao]) - TIME(3, 0, 0))
+		formatString: dd/mm/yy hh:nn
+		displayFolder: Paineis
+		lineageTag: d13ed490-f358-423a-adc7-94c0d762ba69
+
+	/// Número da nota escolhida no slicer (parâmetro das UDFs de pagar/editar/cancelar)
+	measure 'Param Num Nota' =
+			// sem o REMOVEFILTERS, os campos de novos valores tiram a nota do contexto e desligam os botões
+			CALCULATE(
+			    SELECTEDVALUE(Fato_NotasFiscais[Num_Nota]),
+			    REMOVEFILTERS(Dim_Data_Emissao),
+			    REMOVEFILTERS(Dim_Data_Vencimento),
+			    REMOVEFILTERS(Dim_Data_Pagamento),
+			    REMOVEFILTERS(Dim_Forma_Pagamento),
+			    REMOVEFILTERS(Dim_Recorrencia)
+			)
+		displayFolder: Parametros Nota
+		lineageTag: c86f4716-498b-4f3c-ae41-dae9bcfc80a0
+
+	/// 1 quando fornecedor + número identificam uma única nota
+	measure 'Nota Selecionada OK' = IF(HASONEVALUE(Fato_NotasFiscais[ID_Nota]) && HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), 1, 0)
+		formatString: 0
+		displayFolder: Paineis
+		lineageTag: d80ec11f-7a12-4279-8eb5-fd6e38d66241
+
+	/// Título do painel da nota selecionada
+	measure 'Titulo Nota Selecionada' =
+			IF(
+			    [Nota Selecionada OK] = 1,
+			    COALESCE("Nota " & SELECTEDVALUE(Fato_NotasFiscais[Num_Nota]), "Nota sem número")
+			        & "  ·  " & SELECTEDVALUE(Dim_Fornecedores[Razao_Social]),
+			    "Selecione o fornecedor e a nota"
+			)
+		displayFolder: Paineis
+		lineageTag: 3aed6157-68bb-4c32-be0b-55fb0d291d1f
+
+	/// Painel da nota selecionada: valor total
+	measure 'Sel Valor Nota' = IF([Nota Selecionada OK] = 1, FORMAT([Valor Nota], "R$ #,0.00", "pt-BR"), "—")
+		displayFolder: Paineis
+		lineageTag: 0822c555-8f2d-4e31-b0b3-17b09abc6b90
+
+	/// Painel da nota selecionada: situação
+	measure 'Sel Situacao Nota' = IF([Nota Selecionada OK] = 1, [Situacao Nota], "—")
+		displayFolder: Paineis
+		lineageTag: 2c796daa-03c2-4c09-b681-8af0d11d6bd2
+
+	/// Painel da nota selecionada: emissão
+	measure 'Sel Emissao Nota' = IF([Nota Selecionada OK] = 1, FORMAT([Emissao Nota], "dd/MM/yyyy"), "—")
+		displayFolder: Paineis
+		lineageTag: a17a3a24-9781-4650-9549-ecfb4126d3be
+
+	/// Painel da nota selecionada: vencimento
+	measure 'Sel Vencimento Nota' = IF([Nota Selecionada OK] = 1, FORMAT([Vencimento Nota], "dd/MM/yyyy"), "—")
+		displayFolder: Paineis
+		lineageTag: 57d70b64-644b-4810-bc15-6bac4c055309
+
+	/// Painel da nota selecionada: data e forma de pagamento
+	measure 'Sel Pagamento Nota' = IF([Nota Selecionada OK] = 1, IF(ISBLANK([Pagamento Nota]), "Não paga", FORMAT([Pagamento Nota], "dd/MM/yyyy") & IF(ISBLANK([Forma Pagamento Nota]), "", "  ·  " & [Forma Pagamento Nota])), "—")
+		displayFolder: Paineis
+		lineageTag: e1a429da-01ea-47da-8c61-0e583f43bb06
+
+	/// Painel da nota selecionada: valor pago
+	measure 'Sel Valor Pago Nota' = IF([Nota Selecionada OK] = 1, IF(ISBLANK([Valor Pago Nota]), "—", FORMAT([Valor Pago Nota], "R$ #,0.00", "pt-BR")), "—")
+		displayFolder: Paineis
+		lineageTag: 72207142-891a-4b85-a45a-b5081d2e5bbc
+
+	/// Painel da nota selecionada: recorrência
+	measure 'Sel Recorrencia Nota' = IF([Nota Selecionada OK] = 1, COALESCE([Recorrencia Nota], "Sem recorrência"), "—")
+		displayFolder: Paineis
+		lineageTag: 929969b0-9ddd-4d5e-a743-a81b59b27e96
+
+	/// Painel da nota selecionada: responsável
+	measure 'Sel Responsavel Nota' = IF([Nota Selecionada OK] = 1, COALESCE([Responsavel Nota], "—"), "—")
+		displayFolder: Paineis
+		lineageTag: bc1d02bd-4796-4833-8c98-fe02ee616dfe
+
+	/// Painel da nota selecionada: quando foi lançada e a origem
+	measure 'Sel Lancada Em' = IF([Nota Selecionada OK] = 1, FORMAT(MAX(Fato_NotasFiscais[Data_Criacao]) - TIME(3, 0, 0), "dd/MM/yyyy HH:mm") & "  ·  " & [Lancamento Nota], "—")
+		displayFolder: Paineis
+		lineageTag: 96a825a0-3ef0-47d5-8bf6-9b7339f95e16
+
+	/// Painel da nota selecionada: observação
+	measure 'Sel Observacao Nota' = IF([Nota Selecionada OK] = 1, COALESCE(SELECTEDVALUE(Fato_NotasFiscais[Observacao]), "—"), "—")
+		displayFolder: Paineis
+		lineageTag: 0cd9ea55-84de-4458-ab2a-be467002951e
+
+	/// Título do painel de dados atuais do fornecedor
+	measure 'Titulo Fornecedor Selecionado' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), SELECTEDVALUE(Dim_Fornecedores[Razao_Social]), "Selecione um fornecedor")
+		displayFolder: Paineis
+		lineageTag: 2e8fdfea-a773-43ec-8b93-0c070c9ee06c
+
+	/// Dados atuais do fornecedor: CNPJ
+	measure 'Atual CNPJ' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE(SELECTEDVALUE(Dim_Fornecedores[CNPJ]), "—"), "—")
+		displayFolder: Paineis
+		lineageTag: 3152b79b-b715-4dad-9182-702a8139cd4c
+
+	/// Dados atuais do fornecedor: nome fantasia
+	measure 'Atual Nome Fantasia' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE(SELECTEDVALUE(Dim_Fornecedores[Nome_Fantasia]), "—"), "—")
+		displayFolder: Paineis
+		lineageTag: ab7efb67-6a3b-492f-ac2d-6bfd2fe7ef38
+
+	/// Dados atuais do fornecedor: categoria
+	measure 'Atual Categoria' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE([Categoria Fornecedor], "Sem categoria"), "—")
+		displayFolder: Paineis
+		lineageTag: afb464f6-a50d-4235-ae7e-571b76800541
+
+	/// Dados atuais do fornecedor: nome do contato
+	measure 'Atual Contato' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE(SELECTEDVALUE(Dim_Fornecedores[Nome_Contato]), "—"), "—")
+		displayFolder: Paineis
+		lineageTag: f1678858-39ce-4e2b-8f8c-206d806736a6
+
+	/// Dados atuais do fornecedor: e-mail do contato
+	measure 'Atual Email' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE(SELECTEDVALUE(Dim_Fornecedores[Email_Contato]), "—"), "—")
+		displayFolder: Paineis
+		lineageTag: 20366939-2d5f-4751-ae43-a5307876b915
+
+	/// Dados atuais do fornecedor: telefone do contato
+	measure 'Atual Telefone' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), COALESCE(SELECTEDVALUE(Dim_Fornecedores[Telefone_Contato]), "—"), "—")
+		displayFolder: Paineis
+		lineageTag: 4da3209a-0dfe-4135-beaa-92e4c1798293
+
+	/// Dados atuais do fornecedor: status
+	measure 'Atual Status' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), SELECTEDVALUE(Dim_Fornecedores[Status]), "—")
+		displayFolder: Paineis
+		lineageTag: 2315e139-913a-45bb-b196-f3958b293b3e
+
+	/// Dados atuais do fornecedor: notas lançadas (sem canceladas)
+	measure 'Atual Qtd Notas' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), FORMAT([Qtd Notas] + 0, "#,0", "pt-BR"), "—")
+		displayFolder: Paineis
+		lineageTag: 4c92741a-c5bb-4782-b655-5b08339afdba
+
+	/// Dados atuais do fornecedor: valor emitido
+	measure 'Atual Valor Emitido' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), FORMAT([Valor Emitido] + 0, "R$ #,0.00", "pt-BR"), "—")
+		displayFolder: Paineis
+		lineageTag: eea2ec95-8317-4a7d-a4ea-af860b3080b0
+
+	/// Dados atuais do fornecedor: saldo em aberto
+	measure 'Atual Saldo' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), FORMAT([Saldo em Aberto] + 0, "R$ #,0.00", "pt-BR"), "—")
+		displayFolder: Paineis
+		lineageTag: 8cbd5eb7-e126-421f-9447-d7d64482d0b6
+
+	/// Dados atuais do fornecedor: emissão da última nota
+	measure 'Atual Ultima Nota' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), IF(ISBLANK([Ultima Nota Fornecedor]), "Nenhuma nota", FORMAT([Ultima Nota Fornecedor], "dd/MM/yyyy")), "—")
+		displayFolder: Paineis
+		lineageTag: 51f7473a-74b4-41e7-abc0-d1739d60e544
+
+	/// 1 nos 5 fornecedores cadastrados mais recentemente
+	measure 'Flag Fornecedor Recente' =
+			VAR _ultimos =
+			    TOPN(
+			        5,
+			        CALCULATETABLE(
+			            SUMMARIZE(Dim_Fornecedores, Dim_Fornecedores[ID_Fornecedor], Dim_Fornecedores[Data_Criacao]),
+			            REMOVEFILTERS()
+			        ),
+			        Dim_Fornecedores[Data_Criacao], DESC
+			    )
+			VAR _ids = SELECTCOLUMNS(_ultimos, "ID", Dim_Fornecedores[ID_Fornecedor])
+			RETURN
+			    IF(NOT ISEMPTY(FILTER(VALUES(Dim_Fornecedores[ID_Fornecedor]), Dim_Fornecedores[ID_Fornecedor] IN _ids)), 1)
+		formatString: 0
+		displayFolder: Paineis
+		lineageTag: 9210c9e1-bf16-496c-942b-904ace1ee99e
+
+	/// Categoria na tabela de cadastrados recentemente
+	measure 'Categoria Fornecedor Recente' = IF([Flag Fornecedor Recente] = 1, COALESCE([Categoria Fornecedor], "Sem categoria"))
+		displayFolder: Paineis
+		lineageTag: 17fd5871-9ff6-494e-acd3-01efeeabc1ba
+
+	/// Data de cadastro na tabela de cadastrados recentemente
+	measure 'Cadastro Fornecedor Recente' = IF([Flag Fornecedor Recente] = 1, MAX(Dim_Fornecedores[Data_Criacao]) - TIME(3, 0, 0))
+		formatString: dd/mm/yyyy
+		displayFolder: Paineis
+		lineageTag: 587210ef-74e8-4a9f-95b8-4264893043bf
+
+	/// Quantos fornecedores usam a categoria (0 quando nenhum, para a categoria aparecer na lista)
+	measure 'Qtd Fornecedores Categoria' =
+			CALCULATE(
+			    COUNTROWS(Dim_Fornecedores),
+			    TREATAS(VALUES(Dim_Categoria_Servico[ID_Categoria_Servico]), Dim_Fornecedores[SK_Categoria_Servico])
+			) + 0
+		formatString: 0
+		displayFolder: Paineis
+		lineageTag: a04ce503-ffd9-4d14-9e88-54714f4a6d08
+
+	/// Selo do cartão roxo da nota selecionada: prazo até o vencimento ou situação final
+	measure 'Prazo Nota Selecionada' =
+			IF(
+			    [Nota Selecionada OK] = 1,
+			    VAR _s = [Situacao Nota]
+			    VAR _d = INT([Vencimento Nota] - TODAY())
+			    RETURN
+			        SWITCH(
+			            TRUE(),
+			            _s = "Cancelada", "Cancelada",
+			            _s = "Paga", "Paga",
+			            _d < -1, "Vencida há " & -_d & " dias",
+			            _d = -1, "Vencida ontem",
+			            _d = 0, "Vence hoje",
+			            _d = 1, "Vence amanhã",
+			            "Vence em " & _d & " dias"
+			        ),
+			    ""
+			)
+		displayFolder: Paineis
+		lineageTag: bc948058-d36a-4edf-942f-3ead15ca7289
+
+	/// Inicial do fornecedor escolhido (avatar do painel de dados atuais)
+	measure 'Inicial Fornecedor' = IF(HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]), UPPER(LEFT(SELECTEDVALUE(Dim_Fornecedores[Razao_Social]), 1)), "?")
+		displayFolder: Paineis
+		lineageTag: 83a2cf1a-da71-4e4e-a1a0-bc37d0d21002
+
+	/// Linha abaixo do nome no painel de dados atuais: nome fantasia e categoria
+	measure 'Subtitulo Fornecedor Selecionado' =
+			IF(
+			    HASONEVALUE(Dim_Fornecedores[ID_Fornecedor]),
+			    COALESCE(SELECTEDVALUE(Dim_Fornecedores[Nome_Fantasia]), "Sem nome fantasia")
+			        & "  ·  " & COALESCE([Categoria Fornecedor], "Sem categoria"),
+			    "Escolha um fornecedor na lista"
+			)
+		displayFolder: Paineis
+		lineageTag: 1ea962b3-cdac-49f0-8b74-853a2ca66ebf
+
+	/// Texto do botão que alterna o status do fornecedor
+	measure 'Texto Botao Status Fornecedor' =
+			SWITCH(
+			    SELECTEDVALUE(Dim_Fornecedores[Status]),
+			    "Ativo", "Desativar fornecedor",
+			    "Inativo", "Reativar fornecedor",
+			    "Ativar / desativar fornecedor"
+			)
+		displayFolder: Paineis
+		lineageTag: 77b7924d-2d05-46a8-8ad7-03f048b76ad3
+
+	measure 'Cor Botao Status Fornecedor' = SWITCH(SELECTEDVALUE(Dim_Fornecedores[Status]), "Inativo", "#107C41", "#C4314B")
+		displayFolder: Paineis
+		lineageTag: f399ded8-88bf-4dbf-b9c7-6601157e97ac
+
+	/// Aviso acima do botão de status
+	measure 'Aviso Status Fornecedor' =
+			SWITCH(
+			    SELECTEDVALUE(Dim_Fornecedores[Status]),
+			    "Inativo", "Este fornecedor está inativo e não aparece no lançamento de notas. Reativar volta a permitir lançamentos.",
+			    "Desativar impede novos lançamentos para este fornecedor; o histórico de notas é mantido."
+			)
+		displayFolder: Paineis
+		lineageTag: b44f7c1b-ea1b-401b-b72f-59de0ba10871
+
+	/// Cor da categoria na lista de categorias (cinza quando nenhum fornecedor usa)
+	measure 'Cor Categoria' =
+			VAR _qtd = [Qtd Fornecedores Categoria]
+			VAR _id = SELECTEDVALUE(Dim_Categoria_Servico[ID_Categoria_Servico])
+			VAR _cor =
+			    IF(
+			        _qtd = 0,
+			        "#9A97AD",
+			        SWITCH(MOD(_id, 6), 0, "#5B4E96", 1, "#3D8BFD", 2, "#22A6B3", 3, "#3BB54A", 4, "#E0A100", "#EF6F6C")
+			    )
+			RETURN
+			    IF(ISBLANK(_id), BLANK(), _cor)
+		displayFolder: Paineis
+		lineageTag: 997633d6-b681-4a98-9b97-a3b5e58be0bd
+
+	/// Ícone (SVG) da categoria na lista de categorias
+	measure 'Icone Categoria' =
+			VAR _qtd = [Qtd Fornecedores Categoria]
+			VAR _id = SELECTEDVALUE(Dim_Categoria_Servico[ID_Categoria_Servico])
+			VAR _cor =
+			    IF(
+			        _qtd = 0,
+			        "#9A97AD",
+			        SWITCH(MOD(_id, 6), 0, "#5B4E96", 1, "#3D8BFD", 2, "#22A6B3", 3, "#3BB54A", 4, "#E0A100", "#EF6F6C")
+			    )
+			VAR _c = SUBSTITUTE(_cor, "#", "%23")
+			RETURN
+			    IF(
+			        ISBLANK(_id),
+			        BLANK(),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>"
+			            & "<rect width='24' height='24' rx='7' fill='" & _c & "' fill-opacity='0.15'/>"
+			            & "<g transform='translate(4.5 4.5)' fill='none' stroke='" & _c & "' stroke-width='1.5' stroke-linejoin='round'>"
+			            & "<path d='M1 2.5 V8 L9 16 L16 9 L8 1 H2.5 A1.5 1.5 0 0 0 1 2.5 Z'/><circle cx='5' cy='5' r='1.3'/></g></svg>"
+			    )
+		displayFolder: Paineis
+		lineageTag: 1e80f11f-2c25-400e-b322-b27f59bf0d68
+		dataCategory: ImageUrl
+
+	/// Barra (SVG) proporcional ao número de fornecedores da categoria; "sem uso" quando nenhum
+	measure 'Barra Categoria' =
+			VAR _qtd = [Qtd Fornecedores Categoria]
+			VAR _id = SELECTEDVALUE(Dim_Categoria_Servico[ID_Categoria_Servico])
+			VAR _cor =
+			    IF(
+			        _qtd = 0,
+			        "#9A97AD",
+			        SWITCH(MOD(_id, 6), 0, "#5B4E96", 1, "#3D8BFD", 2, "#22A6B3", 3, "#3BB54A", 4, "#E0A100", "#EF6F6C")
+			    )
+			VAR _max = MAXX(ALL(Dim_Categoria_Servico), [Qtd Fornecedores Categoria])
+			VAR _w = IF(_max > 0, ROUND(196 * _qtd / _max, 0), 0)
+			VAR _c = SUBSTITUTE(_cor, "#", "%23")
+			VAR _abre = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24'>"
+			VAR _trilho = "<rect x='2' y='9' width='196' height='6' rx='3' fill='%23EEEDF3'/>"
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_id), BLANK(),
+			        _qtd = 0,
+			            _abre & "<rect x='2' y='3' width='58' height='18' rx='9' fill='%239A97AD' fill-opacity='0.16'/>"
+			                & "<text x='31' y='15.5' font-family='Segoe UI, Arial' font-size='10' font-weight='600' fill='%238C88A3' text-anchor='middle'>sem uso</text></svg>",
+			        _abre & _trilho & "<rect x='2' y='9' width='" & _w & "' height='6' rx='3' fill='" & _c & "'/></svg>"
+			    )
+		displayFolder: Paineis
+		lineageTag: 309eaadf-f27d-40e1-ad42-5591c95fecf9
+		dataCategory: ImageUrl
+
+	/// Linha de resumo no canto da lista de categorias
+	measure 'Resumo Categorias' =
+			VAR _cat = COUNTROWS(ALL(Dim_Categoria_Servico))
+			VAR _forn = COUNTROWS(ALL(Dim_Fornecedores))
+			RETURN
+			    _cat & IF(_cat = 1, " categoria", " categorias") & "  ·  " & _forn & IF(_forn = 1, " fornecedor", " fornecedores")
+		displayFolder: Paineis
+		lineageTag: 654f76f3-139f-4267-8e10-9f620c69c6f6
+
+	/// Bolinha da tabela de notas em aberto: vermelho atrasada, amarelo vence em até 7 dias, verde no prazo
+	measure 'Indicador Vencimento' =
+			VAR _d = [Dias para Vencer]
+			VAR _c = SWITCH(TRUE(), ISBLANK(_d), BLANK(), _d < 0, "%23EF6F6C", _d <= 7, "%23F5B300", "%233BB54A")
+			RETURN
+			    IF(
+			        NOT ISBLANK(_c),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'>"
+			            & "<circle cx='8' cy='8' r='5' fill='" & _c & "'/></svg>"
+			    )
+		displayFolder: Consulta
+		lineageTag: 539c9cf5-f7c2-4f27-93e5-4960e457ce26
+		dataCategory: ImageUrl
+
+	/// Matriz de notas: emissão (só na linha da nota)
+	measure 'Mx Emissao' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Emissao Nota])
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: 051691ff-99f4-4d9d-8c3a-724fb1ec2d88
+
+	/// Matriz de notas: vencimento (só na linha da nota)
+	measure 'Mx Vencimento' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Vencimento Nota])
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: 50f99432-485c-4696-a471-3fe94c0d1502
+
+	/// Matriz de notas: pagamento (só na linha da nota)
+	measure 'Mx Pagamento' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Pagamento Nota])
+		formatString: dd/mm/yyyy
+		displayFolder: Consulta
+		lineageTag: fcd5bbc0-ba7b-4b51-84aa-3ecabb378db6
+
+	/// Matriz de notas: valor da nota ou soma das notas não canceladas do grupo
+	measure 'Mx Valor' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Valor Nota], [Valor Consulta])
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: 3d75b02a-8ddb-4920-83ca-6bebe1f3240d
+
+	/// Matriz de notas: valor pago da nota ou soma do grupo
+	measure 'Mx Valor Pago' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Valor Pago Nota], [Valor Pago Consulta])
+		formatString: \R$ #,0.00
+		displayFolder: Consulta
+		lineageTag: e775fa7a-e899-496f-8325-88e01b7b532e
+
+	/// Matriz de notas: forma de pagamento (só na linha da nota)
+	measure 'Mx Forma Pagamento' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Forma Pagamento Nota])
+		displayFolder: Consulta
+		lineageTag: 77642e5f-4edb-4b02-a7fc-d04337da34c0
+
+	/// Matriz de notas: lançamento manual ou pela recorrência (só na linha da nota)
+	measure 'Mx Lancamento' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Lancamento Nota])
+		displayFolder: Consulta
+		lineageTag: 4250aa2c-ca00-454d-9b81-4a562c307e69
+
+	/// Matriz de notas: responsável (só na linha da nota)
+	measure 'Mx Responsavel' = IF(ISINSCOPE(Serie_Nota[Rotulo_Nota]), [Responsavel Nota])
+		displayFolder: Consulta
+		lineageTag: 174146a1-2968-4063-a163-284e5297165c
+
+	/// Matriz de notas: situação da nota ou resumo do grupo (quantas, quantas em aberto, quantas vencidas)
+	measure 'Mx Situacao' =
+			IF(
+			    ISINSCOPE(Serie_Nota[Rotulo_Nota]),
+			    [Situacao Nota],
+			    VAR _n = CALCULATE(COUNTROWS(Fato_NotasFiscais), Fato_NotasFiscais[Cancelada] = FALSE())
+			    VAR _ab = SUMX(VALUES(Fato_NotasFiscais[ID_Nota]), IF([Situacao Nota] IN {"Em aberto", "Vence em breve", "Vencida"}, 1))
+			    VAR _ve = SUMX(VALUES(Fato_NotasFiscais[ID_Nota]), IF([Situacao Nota] = "Vencida", 1))
+			    RETURN
+			        IF(
+			            _n > 0,
+			            _n & IF(_n = 1, " nota", " notas")
+			                & IF(_ab > 0, "  ·  " & _ab & " em aberto")
+			                & IF(_ve > 0, "  ·  " & _ve & IF(_ve = 1, " vencida", " vencidas"))
+			        )
+			)
+		displayFolder: Consulta
+		lineageTag: 9184ac09-759e-4ef6-9557-3543c82bcdaa
+
+	/// ID da nota escolhida em Gerenciar Notas, já que as cópias da recorrência ainda não têm número
+	measure 'Param ID Nota' =
+			// os campos de "novos valores" também filtram a fato; sem o REMOVEFILTERS a nota some do contexto
+			CALCULATE(
+			    SELECTEDVALUE(Fato_NotasFiscais[ID_Nota]),
+			    REMOVEFILTERS(Dim_Data_Emissao),
+			    REMOVEFILTERS(Dim_Data_Vencimento),
+			    REMOVEFILTERS(Dim_Data_Pagamento),
+			    REMOVEFILTERS(Dim_Forma_Pagamento),
+			    REMOVEFILTERS(Dim_Recorrencia)
+			)
+		displayFolder: Parametros Nota
+		lineageTag: 68c991d9-247e-4ef6-a0bc-889e01d4eea0
+
+	/// Notas pagas até a data de vencimento (sem canceladas)
+	measure 'Pagas em Dia' =
+			COUNTROWS(
+			    FILTER(
+			        Fato_NotasFiscais,
+			        Fato_NotasFiscais[Cancelada] = FALSE()
+			            && NOT ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento])
+			            && RELATED(Dim_Data_Pagamento[Data]) <= RELATED(Dim_Data_Vencimento[Data])
+			    )
+			)
+		formatString: #,0
+		displayFolder: Dashboard
+		lineageTag: 27f4ef1a-bd5d-45e3-9059-b0e7ce4e9042
+
+	/// Notas pagas depois da data de vencimento (sem canceladas)
+	measure 'Pagas com Atraso' =
+			COUNTROWS(
+			    FILTER(
+			        Fato_NotasFiscais,
+			        Fato_NotasFiscais[Cancelada] = FALSE()
+			            && NOT ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento])
+			            && RELATED(Dim_Data_Pagamento[Data]) > RELATED(Dim_Data_Vencimento[Data])
+			    )
+			)
+		formatString: #,0
+		displayFolder: Dashboard
+		lineageTag: a6b779ca-9299-4267-9277-506619ceaf2e
+
+	/// Link mailto do e-mail de contato do fornecedor, com assunto e mensagem já preenchidos
+	measure 'Link Email Fornecedor' =
+			VAR _email = SELECTEDVALUE(Dim_Fornecedores[Email_Contato])
+			VAR _forn = SELECTEDVALUE(Dim_Fornecedores[Razao_Social])
+			VAR _contato = COALESCE(SELECTEDVALUE(Dim_Fornecedores[Nome_Contato]), "equipe " & _forn)
+			VAR _abertas =
+			    CALCULATE(
+			        COUNTROWS(Fato_NotasFiscais),
+			        Fato_NotasFiscais[Cancelada] = FALSE(),
+			        ISBLANK(Fato_NotasFiscais[SK_Data_Pagamento])
+			    )
+			VAR _saldo = FORMAT([Saldo em Aberto] + 0, "R$ #,0.00", "pt-BR")
+			VAR _quem = LOOKUPVALUE(Dim_Usuarios[Nome_Completo], Dim_Usuarios[Email_Usuario], USERPRINCIPALNAME())
+			VAR _q = UNICHAR(10)
+			VAR _assunto = "Notas fiscais - " & _forn
+			VAR _corpo =
+			    "Olá, " & _contato & "," & _q & _q
+			        & "Estamos entrando em contato sobre as notas fiscais de " & _forn & "." & _q
+			        & IF(
+			            _abertas > 0,
+			            "No momento constam " & _abertas & IF(_abertas = 1, " nota em aberto", " notas em aberto")
+			                & ", somando " & _saldo & "." & _q
+			        )
+			        & _q & "Atenciosamente," & _q & COALESCE(_quem, "")
+			RETURN
+			    IF(
+			        NOT ISBLANK(_email) && _email <> "",
+			        "mailto:" & _email & "?subject=" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(_assunto, "%", "%25"), UNICHAR(10), "%0D%0A"), " ", "%20"), "&", "%26"), "?", "%3F"), "#", "%23"), "+", "%2B") & "&body=" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(_corpo, "%", "%25"), UNICHAR(10), "%0D%0A"), " ", "%20"), "&", "%26"), "?", "%3F"), "#", "%23"), "+", "%2B")
+			    )
+		displayFolder: Fornecedores
+		lineageTag: 2cf94a51-4844-4f13-8492-900bd1251863
+		dataCategory: WebUrl
+
+	/// 1 quando quem está vendo o relatório é administrador
+	measure 'Eh Admin' = COALESCE(LOOKUPVALUE(Dim_Usuarios[Admin], Dim_Usuarios[Email_Usuario], USERPRINCIPALNAME()), FALSE())
+		displayFolder: Navegacao
+		lineageTag: 65102f84-aaa2-457f-8cd8-f39d2c32a119
+
+	/// Texto do item Usuários no menu (vazio para quem não é administrador)
+	measure 'Texto Nav Usuarios' = IF([Eh Admin], REPT(UNICHAR(160), 4) & "Usuários", "")
+		displayFolder: Navegacao
+		lineageTag: 59b0efcc-b770-4f6e-8a54-c47bf0088e4d
+
+	/// Texto do item Categorias no menu (vazio para quem não é administrador)
+	measure 'Texto Nav Categorias' = IF([Eh Admin], REPT(UNICHAR(160), 4) & "Categorias", "")
+		displayFolder: Navegacao
+		lineageTag: 5d78164d-1d15-45cc-b6f4-b2ff8826b349
+
+	/// Destino do item Usuários no menu (sem destino para quem não é administrador)
+	measure 'Destino Nav Usuarios' = IF([Eh Admin], "Usuários", "")
+		displayFolder: Navegacao
+		lineageTag: 914b8297-e267-4a43-b382-60ce5ea01626
+
+	/// Destino do item Categorias no menu (sem destino para quem não é administrador)
+	measure 'Destino Nav Categorias' = IF([Eh Admin], "Categorias", "")
+		displayFolder: Navegacao
+		lineageTag: 73a11ad9-6c82-413c-b1fd-606724662088
+
+	/// Imagem que cobre a seção Administração do fundo para quem não é administrador
+	measure 'Capa Menu Admin' =
+			IF(
+			    [Eh Admin],
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='10'></svg>",
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='106' viewBox='0 484 200 106'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='720' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='%235B4E96'/><stop offset='1' stop-color='%233F3478'/></linearGradient></defs><rect x='0' y='484' width='200' height='106' fill='url(%23g)'/><circle cx='30' cy='690' r='120' fill='%23FFFFFF' fill-opacity='0.05'/><circle cx='170' cy='640' r='70' fill='%23FFFFFF' fill-opacity='0.05'/></svg>"
+			)
+		displayFolder: Navegacao
+		lineageTag: 597b86ef-4dde-4a2d-ba08-888a48355156
+		dataCategory: ImageUrl
+
+	/// Texto do botão da série recorrente em Gerenciar Notas
+	measure 'Texto Botao Recorrencia' =
+			// sem nota escolhida não consulta o banco: ID vazio comparado com UNIQUEIDENTIFIER dá erro de conversão no SQL
+			VAR _id = [Param ID Nota]
+			RETURN
+			    IF(
+			        ISBLANK(_id),
+			        "Encerrar recorrência",
+			        VAR _origem = COALESCE(
+			            CALCULATE(SELECTEDVALUE(Fato_NotasFiscais[ID_Nota_Origem]), REMOVEFILTERS(), Fato_NotasFiscais[ID_Nota] = _id),
+			            _id
+			        )
+			        VAR _recorrente = NOT ISBLANK(
+			            CALCULATE(MAXX(Fato_NotasFiscais, RELATED(Dim_Recorrencia[Unidade])), REMOVEFILTERS(), Fato_NotasFiscais[ID_Nota] = _origem)
+			        )
+			        VAR _encerrada = NOT ISBLANK(
+			            CALCULATE(MAX(Fato_NotasFiscais[Fim_Recorrencia]), REMOVEFILTERS(), Fato_NotasFiscais[ID_Nota] = _origem)
+			        )
+			        RETURN
+			            SWITCH(
+			                TRUE(),
+			                NOT _recorrente, "Nota não recorrente",
+			                _encerrada, "Reativar recorrência",
+			                "Encerrar recorrência"
+			            )
+			    )
+		displayFolder: Paineis
+		lineageTag: 5d7e1c93-2a64-4f8b-b0d2-8c1f4e6a7b35
+
+	/// ID da nota escolhida só quando a série dela é recorrente; vazio deixa o botão de recorrência desabilitado
+	measure 'Param ID Nota Recorrente' =
+			VAR _id = [Param ID Nota]
+			RETURN
+			    IF(
+			        ISBLANK(_id),
+			        BLANK(),
+			        VAR _origem = COALESCE(
+			            CALCULATE(SELECTEDVALUE(Fato_NotasFiscais[ID_Nota_Origem]), REMOVEFILTERS(), Fato_NotasFiscais[ID_Nota] = _id),
+			            _id
+			        )
+			        VAR _unidade =
+			            CALCULATE(MAXX(Fato_NotasFiscais, RELATED(Dim_Recorrencia[Unidade])), REMOVEFILTERS(), Fato_NotasFiscais[ID_Nota] = _origem)
+			        RETURN IF(ISBLANK(_unidade), BLANK(), _id)
+			    )
+		displayFolder: Parametros Nota
+		lineageTag: 8183b666-6649-47c4-9621-88229dbf1d75
+
+	/// 1 quando a nota selecionada já tem pagamento registrado
+	measure 'Nota Selecionada Paga' =
+			CALCULATE(
+			    IF(NOT ISBLANK(MAX(Fato_NotasFiscais[SK_Data_Pagamento])), 1, 0),
+			    REMOVEFILTERS(Dim_Data_Emissao),
+			    REMOVEFILTERS(Dim_Data_Vencimento),
+			    REMOVEFILTERS(Dim_Data_Pagamento),
+			    REMOVEFILTERS(Dim_Forma_Pagamento),
+			    REMOVEFILTERS(Dim_Recorrencia)
+			)
+		formatString: 0
+		displayFolder: Parametros Nota
+		lineageTag: 039a47e7-cd59-4cfc-b4c6-dfdcfe51701f
+
+	/// ID da nota só quando ela ainda não foi paga; vazio desabilita os botões de pagar e cancelar
+	measure 'Param ID Nota Aberta' = IF([Nota Selecionada Paga] = 1, BLANK(), [Param ID Nota])
+		displayFolder: Parametros Nota
+		lineageTag: aba6b3ad-d949-4fdb-9743-46526e09062e
+
+	/// Texto do botão de pagamento (avisa quando a nota já está paga)
+	measure 'Texto Botao Pagar' = IF([Nota Selecionada Paga] = 1, "Nota já paga", "Registrar Pagamento")
+		displayFolder: Paineis
+		lineageTag: 9be39a6e-1f35-4cda-b96e-fdababbeb922
+
+	/// Texto do botão de cancelamento (nota paga não pode ser cancelada)
+	measure 'Texto Botao Cancelar' = IF([Nota Selecionada Paga] = 1, "Nota paga não cancela", "Cancelar só esta nota")
+		displayFolder: Paineis
+		lineageTag: 1f40df18-19e6-4435-871c-85669f45de20
+
+	column Value
+		lineageTag: f830e587-c23e-4c84-a023-d68247e51805
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Medidas = calculated
+		mode: import
+		source = {1}
+
+	annotation PBI_Id = 358401efdaf8481aa21ef006631ef13e
+

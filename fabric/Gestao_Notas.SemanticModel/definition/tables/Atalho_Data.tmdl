@@ -1,0 +1,36 @@
+/// Botões "Hoje" dos campos de data dos formulários (tabela desconectada: só indica se o atalho foi marcado)
+table Atalho_Data
+	lineageTag: 65cf70b5-bf8a-4ad3-a4cd-94e4852947ee
+
+	column Emissao
+		dataType: string
+		lineageTag: 52148540-dc72-4fa1-b6d5-ef8c047bad89
+		summarizeBy: none
+		sourceColumn: [Emissao]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vencimento
+		dataType: string
+		lineageTag: 53edf57f-06d7-46e8-a51e-510305471cd0
+		summarizeBy: none
+		sourceColumn: [Vencimento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pagamento
+		dataType: string
+		lineageTag: 2e2897d4-0de3-4a8b-84e2-dfdcfd30229a
+		summarizeBy: none
+		sourceColumn: [Pagamento]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Atalho_Data = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Emissao", STRING, "Vencimento", STRING, "Pagamento", STRING,
+				    { { "Hoje", "Hoje", "Hoje" } }
+				)
+

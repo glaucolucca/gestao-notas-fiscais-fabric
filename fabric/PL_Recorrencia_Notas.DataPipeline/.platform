@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Recorrencia_Notas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a593ecd4-bf8a-994a-455b-d59f4f2c413a"
+  }
+}

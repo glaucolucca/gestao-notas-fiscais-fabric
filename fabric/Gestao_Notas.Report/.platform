@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Gestao_Notas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3646ed8b-d7de-aee4-4b5c-b15eea906d14"
+  }
+}

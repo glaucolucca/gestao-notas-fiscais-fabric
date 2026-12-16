@@ -1,0 +1,46 @@
+table Dim_Usuarios
+	lineageTag: d08ae562-a10a-408a-af46-e5dc4d98d9f0
+
+	column Email_Usuario
+		dataType: string
+		lineageTag: 15df2abe-b8f7-4e92-ae07-e157d0f4f808
+		summarizeBy: none
+		sourceColumn: Email_Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Completo
+		dataType: string
+		lineageTag: b25c569e-5d2b-41dd-b198-4683b11b4eb8
+		summarizeBy: none
+		sourceColumn: Nome_Completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Admin
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f6b2d1e-8c3a-4e7b-9a52-c1d0e6f7a8b9
+		summarizeBy: none
+		sourceColumn: Admin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Usuario
+		dataType: int64
+		formatString: 0
+		lineageTag: 7924d61d-adf6-430a-80aa-f37fedaef656
+		summarizeBy: none
+		sourceColumn: ID_Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Usuarios = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("<seu-servidor>.database.fabric.microsoft.com", "NotasFiscais-<id-do-banco>"),
+				    dbo_Dim_Usuarios = Source{[Schema="dbo",Item="Dim_Usuarios"]}[Data]
+				in
+				    dbo_Dim_Usuarios
+

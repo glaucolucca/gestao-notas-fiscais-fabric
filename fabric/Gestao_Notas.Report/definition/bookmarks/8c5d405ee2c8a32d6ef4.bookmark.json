@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "displayName": "Adicionar",
+  "name": "8c5d405ee2c8a32d6ef4",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "2be5022bad0a4ff13642",
+      "3bbdd4576df482f45dd5",
+      "605d9d8da3045b97c1d7",
+      "55258aaf659089a61e71",
+      "746225e1ea959a384bb0",
+      "73b49d1aac21ff6be826",
+      "1affe2a0fb33954c91d2",
+      "35757825b1a2095502ef",
+      "c01244694ff3d4319c44",
+      "e3a91c5d07b24f68a1d4",
+      "def9420ec401ac2c0c3e",
+      "usr57bee3titedit0000",
+      "usr57bee3titexcl0000",
+      "usr57bee3perfcaixa00",
+      "usr57bee3perftit0000",
+      "usr57bee3perfusu0000",
+      "usr57bee3perfusud000",
+      "usr57bee3perfadm0000",
+      "usr57bee3perfadmd000"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "57bee396d60c02b91d34",
+    "sections": {
+      "57bee396d60c02b91d34": {
+        "visualContainers": {
+          "2be5022bad0a4ff13642": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3bbdd4576df482f45dd5": {
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {}
+            }
+          },
+          "605d9d8da3045b97c1d7": {
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {}
+            }
+          },
+          "55258aaf659089a61e71": {
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "746225e1ea959a384bb0": {
+            "singleVisual": {
+              "visualType": "textSlicer",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "73b49d1aac21ff6be826": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1affe2a0fb33954c91d2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "35757825b1a2095502ef": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c01244694ff3d4319c44": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "def9420ec401ac2c0c3e": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "usr57bee3titedit0000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "usr57bee3titexcl0000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "usr57bee3perfcaixa00": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "usr57bee3perftit0000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "usr57bee3perfusu0000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "usr57bee3perfusud000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "usr57bee3perfadm0000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "usr57bee3perfadmd000": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

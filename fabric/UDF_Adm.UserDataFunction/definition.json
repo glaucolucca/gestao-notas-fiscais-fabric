@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/userDataFunction/definition/1.1.0/schema.json",
+  "runtime": "PYTHON",
+  "connectedDataSources": [
+    {
+      "alias": "NotasFiscais",
+      "artifactId": "2917d7e4-02d6-a8cc-47bb-63314da65a26",
+      "artifactType": "SqlDbNative",
+      "workspaceId": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "functions": [
+    {
+      "name": "alterar_usuario",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "alternar_admin",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "excluir_usuario",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "inserir_categoria",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    },
+    {
+      "name": "inserir_usuario",
+      "description": "",
+      "isPublicEndpointEnabled": true
+    }
+  ],
+  "libraries": {
+    "public": [
+      {
+        "name": "fabric-user-data-functions",
+        "type": "PYPI",
+        "version": "1.0"
+      }
+    ],
+    "private": []
+  }
+}
